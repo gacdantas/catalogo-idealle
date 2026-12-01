@@ -1,0 +1,3 @@
+Logo local: ../assets/logo-grupo-protazio.png
+Imagens locais: assets/produtos/[codigo].jpg
+Todas as 44 imagens do catálogo estão incluídas neste projeto.
