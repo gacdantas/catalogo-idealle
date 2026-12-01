@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="showroom">
+  <title>Catálogo Interativo Idealle &amp; Tabela Engenharia 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Showroom) */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      /* Rules */
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      /* Accents */
+      --primary: #006bd6;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #248a3d;
+      --data-4: #8944ab;
+      --data-context: #aeaeb2;
+
+      /* Fonts */
+      --font-headline: 'Inter Tight', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --headline-tracking: -0.035em;
+      --figure-tracking: -0.03em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --chevron: " \203A";
+
+      /* Shared semantic & focus */
+      --positive: #248a3d;
+      --positive-container: #e8f5ec;
+      --warning: #b25000;
+      --warning-container: #fff2e5;
+      --focus: #006bd6;
+
+      /* Dashboard / Data Explorer Type Scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Ceramic Material Swatch Tokens (all swatch colors live here) */
+      --tile-marble-white-a: #f8f7f4;
+      --tile-marble-white-b: #eceae4;
+      --tile-marble-white-vein: #b7b3ab;
+      --tile-marble-cream-a: #f5efe4;
+      --tile-marble-cream-b: #e6dccb;
+      --tile-marble-cream-vein: #b6a58d;
+      --tile-marble-gold-a: #f7f3eb;
+      --tile-marble-gold-b: #ebe2d0;
+      --tile-marble-gold-vein: #b89860;
+      --tile-stone-ice-a: #eff1f2;
+      --tile-stone-ice-b: #dfe3e6;
+      --tile-stone-ice-grain: #c4c9ce;
+      --tile-stone-light-a: #eceae5;
+      --tile-stone-light-b: #dedad2;
+      --tile-stone-light-grain: #beb8ae;
+      --tile-stone-beige-a: #e7ddd0;
+      --tile-stone-beige-b: #d6c8b7;
+      --tile-stone-beige-grain: #b3a390;
+      --tile-stone-warm-a: #ded1be;
+      --tile-stone-warm-b: #cbbba4;
+      --tile-stone-warm-grain: #a29078;
+      --tile-stone-gray-a: #cacdcf;
+      --tile-stone-gray-b: #b3b7bb;
+      --tile-stone-gray-grain: #8d9297;
+      --tile-stone-charcoal-a: #595d62;
+      --tile-stone-charcoal-b: #43474c;
+      --tile-stone-charcoal-grain: #72777d;
+      --tile-concrete-light-a: #dfdfdd;
+      --tile-concrete-light-b: #cdcecc;
+      --tile-concrete-light-grain: #aeafad;
+      --tile-concrete-gray-a: #b8bbbe;
+      --tile-concrete-gray-b: #a2a6aa;
+      --tile-concrete-gray-grain: #81868b;
+      --tile-wood-oak-a: #c99e70;
+      --tile-wood-oak-b: #b48657;
+      --tile-wood-oak-grain: #8f6338;
+      --tile-wood-warm-a: #a46d46;
+      --tile-wood-warm-b: #8a5634;
+      --tile-wood-warm-grain: #663b1f;
+      --tile-wood-dark-a: #6a4a39;
+      --tile-wood-dark-b: #513628;
+      --tile-wood-dark-grain: #3a2318;
+      --tile-mono-white-a: #fcfcfc;
+      --tile-mono-white-b: #f1f2f4;
+      --tile-mono-white-edge: #e1e3e6;
+      --tile-relief-light-a: #f3f2ef;
+      --tile-relief-light-b: #e2e0da;
+      --tile-relief-light-shadow: #c9c6be;
+      --tile-relief-taupe-a: #d8cfc3;
+      --tile-relief-taupe-b: #c4b8a9;
+      --tile-relief-taupe-shadow: #9e9182;
+      --tile-relief-wine-a: #7e373c;
+      --tile-relief-wine-b: #64282d;
+      --tile-relief-wine-shadow: #4a1a1e;
+      --tile-terracotta-a: #c36d4b;
+      --tile-terracotta-b: #a85435;
+      --tile-terracotta-grain: #833c23;
+      --tile-gloss-sheen: rgb(255 255 255 / 0.42);
+      --tile-gloss-soft: rgb(255 255 255 / 0.16);
+
+      /* Grout colors */
+      --grout-white: #f2f2f0;
+      --grout-platinum: #c9ccd1;
+      --grout-beige: #d2c5b4;
+      --grout-graphite: #4b4e53;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Centered Headline Stack (Showroom Treatment 1) */
+    .headline-stack {
+      text-align: center;
+      padding-block: var(--space-xl) var(--space-md);
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: var(--space-sm);
+    }
+    .headline-stack h1 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline-stack .lede {
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      max-width: 58ch;
+      margin: var(--space-md) auto 0;
+      line-height: 1.5;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-head p {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    /* Pills & Actions (Showroom Treatment 3) */
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: 0;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.8125rem;
+    }
+
+    .link-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .link-more:hover { text-decoration: underline; }
+    .link-more::after { content: var(--chevron); font-size: 1.1em; line-height: 1; }
+
+    /* Borderless Rounded Tiles (Showroom Treatment 2) */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    /* KPI Bento Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .tile.figure {
+      text-align: center;
+      padding: var(--space-lg) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .tile.figure .label {
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+    .tile.figure .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .tile.figure .value .unit {
+      font-size: 0.55em;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .tile.figure .caption {
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    /* Analytics & Comparison Row */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .tile-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .tile-subtitle {
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Interactive Format Price Chart */
+    .chart-box {
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .format-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .format-bar-row {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr) 128px;
+      align-items: center;
+      gap: var(--space-sm);
+      background: transparent;
+      border: 0;
+      padding: 0.3rem 0.5rem;
+      border-radius: var(--rounded-md);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .format-bar-row:hover { background: var(--background); }
+    .format-bar-row.active { background: var(--primary-container); }
+    .format-bar-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .format-bar-track {
+      position: relative;
+      height: 18px;
+      background: var(--background);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .format-bar-range {
+      position: absolute;
+      top: 3px;
+      height: 12px;
+      border-radius: var(--rounded);
+      background: var(--data-1);
+      min-width: 10px;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .format-bar-range.porcelanato { background: var(--data-2); }
+    .format-bar-range.mixed { background: var(--data-3); }
+    .format-bar-value {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+
+    /* Comparison Pair Panel */
+    .pair-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .pair-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: 0.6rem 0.85rem;
+    }
+    .pair-item-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .pair-item-meta {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .pair-item-prices {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .price-bold { color: var(--on-surface-variant); font-weight: 500; }
+    .price-rt { color: var(--primary); font-weight: 600; }
+    .delta-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .clean-family-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: var(--space-md);
+    }
+
+    /* Filter Console */
+    .filter-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .field-input,
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.9rem;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-md);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+    .field-select {
+      padding-right: 2rem;
+    }
+    .field-input:focus,
+    .field-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-xs);
+    }
+    .filter-status {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-container);
+      padding: 3px;
+      border-radius: var(--rounded);
+      gap: 2px;
+    }
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 0.45rem 0.95rem;
+      min-height: 38px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .segmented button.active {
+      background: var(--background);
+      color: var(--on-surface);
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded);
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 0;
+    }
+    .chip.neutral {
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+    .chip.accent {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .chip.positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .chip-btn {
+      cursor: pointer;
+      min-height: 32px;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .chip-btn:hover { background: var(--surface-container-high); }
+
+    /* Product Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .product-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border: 0;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .product-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .product-tile.selected-tile {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .swatch-stage {
+      position: relative;
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      height: 164px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .swatch-svg-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      max-height: 100%;
+    }
+    .swatch-badge-top {
+      position: absolute;
+      top: 0.55rem;
+      left: 0.55rem;
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .swatch-badge-board {
+      position: absolute;
+      bottom: 0.55rem;
+      right: 0.55rem;
+      background: var(--tertiary);
+      color: var(--background);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+
+    .product-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .product-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .product-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .product-price {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.375rem;
+      letter-spacing: var(--figure-tracking);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .product-price .unit {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .product-price.unpriced {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .product-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .product-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+
+    /* Engineering Price Table */
+    .table-tile {
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    table.eng-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    table.eng-table th {
+      text-align: left;
+      font-weight: 500;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      padding: 0.75rem 0.65rem;
+      border-bottom: 1px solid var(--outline);
+      white-space: nowrap;
+    }
+    table.eng-table td {
+      padding: 0.75rem 0.65rem;
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
+    table.eng-table tr:hover td {
+      background: var(--background);
+    }
+    .td-num {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    /* Inspector + Pagination Simulator */
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .layout-sim-stage {
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .spec-dl {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm) var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .spec-item {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: 0.65rem 0.8rem;
+    }
+    .spec-item dt {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      margin-bottom: 0.15rem;
+    }
+    .spec-item dd {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .notice-box {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: 0.75rem 0.95rem;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .notice-box strong { color: var(--on-surface); }
+
+    /* Quick Calculator inside Inspector */
+    .calc-inline {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .calc-inline-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .calc-result-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(115px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .calc-stat-label {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .calc-stat-val {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Project Budget Workspace */
+    .budget-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .budget-mini-tile {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: 0.85rem 1rem;
+    }
+    .budget-empty {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .budget-item-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) 110px 100px 120px auto;
+      gap: var(--space-sm);
+      align-items: end;
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: 0.75rem 0.9rem;
+    }
+    .budget-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .inline-feedback {
+      font-size: 0.8125rem;
+      color: var(--positive);
+      font-weight: 500;
+      min-height: 1.2em;
+    }
+
+    /* Technical Guide */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .tech-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.875rem;
+    }
+    .tech-list li {
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+    }
+    .tech-code {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 42px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      padding-block: var(--space-lg) var(--space-xl);
+      max-width: 72ch;
+      margin: 0 auto;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .overview-grid { grid-template-columns: 1fr; }
+      .inspector-grid { grid-template-columns: 1fr; }
+      .calc-inline-row { grid-template-columns: 1fr; }
+      .budget-item-row { grid-template-columns: 1fr; }
+      .format-bar-row { grid-template-columns: 78px minmax(0, 1fr) 105px; }
+      .spec-dl { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- 1. Centered Headline Stack -->
+    <header class="headline-stack">
+      <span class="eyebrow">Tabela Engenharia Maio/2026 (PE · BA) + Catálogo Idealle 2023</span>
+      <h1>Catálogo Interativo Idealle &amp; Tabela de Preços</h1>
+      <p class="lede">
+        Explore revestimentos, pisos cerâmicos e porcelanatos com visualização procedural de texturas, proporções reais de formato, especificações técnicas ABNT e Preço 56 por metro quadrado.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" onclick="scrollToSection('catalogo-section')">Explorar catálogo</button>
+        <button type="button" class="link-more" onclick="scrollToSection('orcamento-section')">Abrir orçamento da obra</button>
+      </div>
+    </header>
+
+    <!-- 2. Top-Line KPI Bento Row -->
+    <section aria-label="Resumo do catálogo e tabela de preços" class="kpi-grid">
+      <div class="tile figure">
+        <span class="label">Referências catalogadas</span>
+        <span class="value" id="kpi-total">110</span>
+        <span class="caption" id="kpi-total-sub">87 com Preço 56 · 23 complementares 2023</span>
+      </div>
+      <div class="tile figure">
+        <span class="label">Faixa de Preço 56</span>
+        <span class="value" id="kpi-price-range">R$ 17,99 <span class="unit">a</span> R$ 67,64</span>
+        <span class="caption">Cerâmica 45x45 a Porcelanato 80x80 MRE</span>
+      </div>
+      <div class="tile figure">
+        <span class="label">Formatos disponíveis</span>
+        <span class="value" id="kpi-formats">12</span>
+        <span class="caption">De 20x60 cm até 90x90 cm e 56x100 cm</span>
+      </div>
+      <div class="tile figure">
+        <span class="label">Prêmio médio Retificado</span>
+        <span class="value" id="kpi-rt-delta">+R$ 4,67 <span class="unit">/m²</span></span>
+        <span class="caption">Diferença média Bold vs. RT (junta 2 mm)</span>
+      </div>
+    </section>
+
+    <!-- 3. Overview Charts & Bold vs. RT Comparison -->
+    <section class="overview-grid" aria-label="Análise de preços por formato e comparativo de bordas">
+      <div class="tile">
+        <h2 class="tile-title">Faixa de Preço 56 por formato comercial</h2>
+        <p class="tile-subtitle">Clique em qualquer formato para filtrar o catálogo imediatamente.</p>
+        <div class="chart-box">
+          <div id="format-chart-bars" class="format-bars"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--data-1)"></span>Cerâmica Idealle</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--data-3)"></span>Inclui Bold + Retificado</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--data-2)"></span>Porcelanato Carmelo Fior 80x80</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h2 class="tile-title">Comparativo direto: Bold vs. Retificado</h2>
+        <p class="tile-subtitle">Mesmo desenho em duas bordas (junta 4–5 mm vs. 2 mm).</p>
+        <div class="pair-list" id="paired-comparison-list"></div>
+        <div class="clean-family-pills">
+          <button type="button" class="chip chip-btn" onclick="quickFilterLine('Clean')">Linha Coordenada Clean (6 formatos)</button>
+          <button type="button" class="chip chip-btn" onclick="quickFilterLine('Arles')">Linha Arles (38x75 / 37x74)</button>
+          <button type="button" class="chip chip-btn" onclick="quickFilterLine('Carson')">Réguas 20x60 (Carson / Dayton)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Filter Console & Catalog -->
+    <section id="catalogo-section" aria-label="Filtros e visualização de produtos">
+      <div class="section-head">
+        <div>
+          <h2>Produtos, imagens e preços</h2>
+          <p>As ilustrações são geradas em SVG a partir da textura, brilho, relevo e proporção oficial de cada código, sinalizando os itens presentes nas pranchas do Catálogo 2023.</p>
+        </div>
+      </div>
+
+      <div class="tile filter-tile" style="margin-top: var(--space-md);">
+        <div class="filter-grid">
+          <div class="field-group">
+            <label class="field-label" for="filter-search">Buscar por nome ou código</label>
+            <input type="search" id="filter-search" class="field-input" placeholder="Ex.: Carrara, 28818, Carson..." oninput="applyFilters()">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="filter-format">Formato comercial</label>
+            <select id="filter-format" class="field-select" onchange="applyFilters()">
+              <option value="all">Todos os formatos</option>
+              <option value="80x80">80x80 cm (Porcelanato)</option>
+              <option value="90x90">90x90 cm RT</option>
+              <option value="56x100">56x100 cm RT</option>
+              <option value="75x75">75x75 cm RT</option>
+              <option value="74x74">74x74 cm Polido RT</option>
+              <option value="61x61-62x62">61x61 RT / 62x62 Bold</option>
+              <option value="57x57">57x57 cm Bold</option>
+              <option value="45x45">45x45 cm Bold</option>
+              <option value="37x74-38x75">37x74 RT / 38x75 Bold</option>
+              <option value="36x73">36x73 cm Polido RT</option>
+              <option value="32x57">32x57 cm Bold</option>
+              <option value="20x60">20x60 cm Bold (Régua)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="filter-finish">Borda e acabamento</label>
+            <select id="filter-finish" class="field-select" onchange="applyFilters()">
+              <option value="all">Todos os acabamentos</option>
+              <option value="RT">Somente Retificado (RT · 2 mm)</option>
+              <option value="Bold">Somente Bold (3–5 mm)</option>
+              <option value="Polido">Polido (P)</option>
+              <option value="Acetinado">Acetinado (A / AC)</option>
+              <option value="Brilhante">Brilhante (B)</option>
+              <option value="MRE">Antideslizante (MRE / AD)</option>
+              <option value="Relevo">Com Relevo (REL)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="filter-source">Disponibilidade na tabela</label>
+            <select id="filter-source" class="field-select" onchange="applyFilters()">
+              <option value="priced">Com Preço 56 (Tabela Eng. 2026)</option>
+              <option value="all">Todos (2026 + Catálogo 2023)</option>
+              <option value="boards">Com Prancha no Catálogo 2023</option>
+              <option value="catalog-only">Apenas Catálogo 2023 (sem preço)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="filter-sort">Ordenar resultados</label>
+            <select id="filter-sort" class="field-select" onchange="applyFilters()">
+              <option value="format-desc">Formato (maior → menor)</option>
+              <option value="price-asc">Menor Preço 56</option>
+              <option value="price-desc">Maior Preço 56</option>
+              <option value="name-asc">Descrição (A–Z)</option>
+              <option value="code-asc">Código numérico</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-toolbar">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">
+            <span class="filter-status" id="results-count">Mostrando 87 de 110 itens</span>
+            <button type="button" class="btn-secondary btn-sm" onclick="resetFilters()">Limpar filtros</button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Modo de visualização">
+            <button type="button" id="view-btn-grid" class="active" onclick="setViewMode('grid')">Grade visual</button>
+            <button type="button" id="view-btn-table" onclick="setViewMode('table')">Tabela Engenharia</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="catalog-grid" class="card-grid" style="margin-top: var(--space-md);"></div>
+
+      <!-- Engineering Table View -->
+      <div id="catalog-table-wrap" class="tile table-tile hidden" style="margin-top: var(--space-md);">
+        <table class="eng-table">
+          <thead>
+            <tr>
+              <th>Formato</th>
+              <th>Código</th>
+              <th>Descrição</th>
+              <th>Borda</th>
+              <th>Acabamento</th>
+              <th>Uso</th>
+              <th>m²/cx</th>
+              <th style="text-align:right;">Preço 56 (m²)</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="catalog-table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="catalog-empty" class="tile budget-empty hidden" style="margin-top: var(--space-md);">
+        <p style="margin:0; font-weight:600;">Nenhum produto corresponde aos filtros atuais.</p>
+        <p style="margin:0; color:var(--on-surface-variant); font-size:0.875rem;">Tente ampliar o formato ou incluir os itens exclusivos do Catálogo 2023.</p>
+        <button type="button" class="btn-primary btn-sm" onclick="resetFilters()">Restaurar todos os filtros</button>
+      </div>
+    </section>
+
+    <!-- 5. Visual Inspector & Layout Simulator -->
+    <section id="inspetor-section" aria-label="Inspetor visual e especificação da peça">
+      <div class="section-head">
+        <div>
+          <h2>Inspetor visual, paginação e ficha técnica</h2>
+          <p>Selecione qualquer peça acima para simular paginação, cor de rejunte, variação de faces e calcular caixas e peso.</p>
+        </div>
+      </div>
+
+      <div class="tile inspector-grid" style="margin-top: var(--space-md);">
+        <div>
+          <div id="sim-stage" class="layout-sim-stage" style="background: var(--grout-platinum);">
+            <div id="sim-svg-container" style="width:100%;"></div>
+          </div>
+
+          <div class="sim-controls">
+            <div class="field-group">
+              <label class="field-label" for="sim-layout">Padrão de paginação</label>
+              <select id="sim-layout" class="field-select" onchange="renderInspectorLayout()">
+                <option value="alinhado">Alinhado (junta reta)</option>
+                <option value="amarra25">Desencontrado 25% (máx. norma)</option>
+                <option value="espinha">Espinha / Escama (réguas 20x60)</option>
+                <option value="diagonal">Diagonal 45°</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sim-grout">Cor do rejunte</label>
+              <select id="sim-grout" class="field-select" onchange="renderInspectorLayout()">
+                <option value="platinum">Cinza Platina</option>
+                <option value="white">Branco</option>
+                <option value="beige">Bege</option>
+                <option value="graphite">Grafite</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="notice-box" id="sim-layout-note" style="margin-top: var(--space-sm);">
+            <strong>Regra de paginação Idealle:</strong> Em aplicação desencontrada, a amarração máxima permitida é de 25% (1/4 da peça). Nunca aplicar com transpasse de 50% (1/2 peça).
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:var(--space-sm);">
+            <div>
+              <span class="eyebrow" id="insp-brand-eyebrow" style="margin-bottom:0.15rem;">Idealle Cerâmica · Código 28818</span>
+              <h3 id="insp-title" style="font-family:var(--font-headline); font-size:1.625rem; font-weight:700; letter-spacing:-0.02em; margin:0;">Camerotta White Plus RT</h3>
+            </div>
+            <div style="text-align:right;">
+              <div id="insp-price" class="product-price">R$ 25,46 <span class="unit">/ m²</span></div>
+              <div id="insp-price-note" style="font-size:0.75rem; color:var(--on-surface-variant);">Preço 56 · Tabela Engenharia 2026</div>
+            </div>
+          </div>
+
+          <div id="insp-chips" class="product-chips" style="margin-top: var(--space-sm);"></div>
+
+          <dl class="spec-dl" id="insp-specs"></dl>
+
+          <div class="notice-box" id="insp-usage-desc"></div>
+
+          <div class="calc-inline">
+            <div style="font-weight:600; font-size:0.9375rem; margin-bottom:var(--space-sm);">Calculadora rápida desta peça</div>
+            <div class="calc-inline-row">
+              <div class="field-group">
+                <label class="field-label" for="insp-area">Área líquida (m²)</label>
+                <input type="number" id="insp-area" class="field-input" min="1" max="50000" step="0.5" value="25" oninput="updateInspectorCalc()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="insp-waste">Perda / recortes (%)</label>
+                <select id="insp-waste" class="field-select" onchange="updateInspectorCalc()">
+                  <option value="5">5% (alinhado simples)</option>
+                  <option value="10" selected>10% (padrão de obra)</option>
+                  <option value="15">15% (diagonal / recortes)</option>
+                </select>
+              </div>
+              <button type="button" class="btn-primary" onclick="addInspectedToBudget()">Adicionar ao orçamento</button>
+            </div>
+
+            <div class="calc-result-strip" id="insp-calc-results"></div>
+            <div class="inline-feedback" id="insp-feedback" style="margin-top:var(--space-xs);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Persistent Project Budget Workspace -->
+    <section id="orcamento-section" aria-label="Orçamento e lista de especificação da obra">
+      <div class="section-head">
+        <div>
+          <h2>Orçamento &amp; especificação da obra</h2>
+          <p>Monte a relação de ambientes com Preço 56, arredondamento automático por caixa (quando especificado no Catálogo 2023) e exportação em CSV.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn-secondary btn-sm" onclick="loadSampleBudget()">Carregar exemplo (Apto 65 m²)</button>
+          <button type="button" class="btn-secondary btn-sm" onclick="exportBudgetCsv()">Exportar CSV</button>
+          <button type="button" class="btn-secondary btn-sm" id="btn-clear-budget" onclick="clearBudget(this)">Limpar lista</button>
+        </div>
+      </div>
+
+      <div class="tile" style="margin-top: var(--space-md);">
+        <div class="budget-summary-bar" id="budget-summary-bar">
+          <div class="budget-mini-tile">
+            <div class="calc-stat-label">Itens na lista</div>
+            <div class="calc-stat-val" id="b-total-items">0</div>
+          </div>
+          <div class="budget-mini-tile">
+            <div class="calc-stat-label">Área total comprada</div>
+            <div class="calc-stat-val" id="b-total-area">0,00 m²</div>
+          </div>
+          <div class="budget-mini-tile">
+            <div class="calc-stat-label">Peso estimado</div>
+            <div class="calc-stat-val" id="b-total-weight">0 kg</div>
+          </div>
+          <div class="budget-mini-tile">
+            <div class="calc-stat-label">Total estimado (Preço 56)</div>
+            <div class="calc-stat-val" id="b-total-cost" style="color:var(--primary);">R$ 0,00</div>
+          </div>
+        </div>
+
+        <div id="budget-empty-state" class="budget-empty">
+          <p style="margin:0; font-weight:600;">Sua lista de especificação está vazia.</p>
+          <p style="margin:0; color:var(--on-surface-variant); font-size:0.875rem; max-width:52ch;">Clique em "+ Orçamento" em qualquer produto acima ou carregue um exemplo pronto para simular quantitativos e custos da obra.</p>
+          <button type="button" class="btn-primary btn-sm" onclick="loadSampleBudget()">Carregar exemplo pronto</button>
+        </div>
+
+        <div id="budget-list" class="budget-list hidden"></div>
+        <div class="inline-feedback" id="budget-feedback" style="margin-top:var(--space-sm);"></div>
+      </div>
+    </section>
+
+    <!-- 7. Technical Reference Guide (Catálogo 2023) -->
+    <section aria-label="Especificações técnicas e tabela de embalagem">
+      <div class="section-head">
+        <div>
+          <h2>Guia técnico ABNT &amp; logística de embalagem</h2>
+          <p>Critérios de local de uso, codificação de superfície, norma ABNT NBR ISO 13006 (Grupo BIIb) e dados de caixa/pallet do Catálogo 2023.</p>
+        </div>
+      </div>
+
+      <div class="tech-grid" style="margin-top: var(--space-md);">
+        <div class="tile">
+          <h3 class="tile-title">Local de uso (LA a LE)</h3>
+          <ul class="tech-list">
+            <li><span class="tech-code">LA</span><span>Paredes internas e externas cobertas.</span></li>
+            <li><span class="tech-code">LB</span><span>Ambientes residenciais internos (exceto varandas e garagens sem acesso à rua) e locais LA.</span></li>
+            <li><span class="tech-code">LC</span><span>Ambientes residenciais e comerciais internos sem acesso direto para a rua (inclui LB).</span></li>
+            <li><span class="tech-code">LD</span><span>Ambientes residenciais e comerciais com acesso para a rua, exceto calçadas (inclui LC).</span></li>
+            <li><span class="tech-code">LE</span><span>Ambientes planos residenciais e comerciais internos e externos (inclui LD).</span></li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <h3 class="tile-title">Superfície, relevo e variação</h3>
+          <ul class="tech-list">
+            <li><span class="tech-code">A / B</span><span>Acetinado (fosco/acetinado) ou Brilhante (esmaltado alto brilho).</span></li>
+            <li><span class="tech-code">P / G</span><span>Polido (brilho espelhado) ou Granilha (efeito granular).</span></li>
+            <li><span class="tech-code">MRE / AD</span><span>Maior resistência ao escorregamento; coeficiente de atrito ≥ 0,4 (superfície áspera).</span></li>
+            <li><span class="tech-code">REL / SA</span><span>Superfície com Relevo (3D) e Sentido de Assentamento direcionado.</span></li>
+            <li><span class="tech-code">1 a 4</span><span>Variação de tonalidade: 1 Uniforme, 2 Leve, 3 Moderada, 4 Aleatória (impressão digital HD).</span></li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <h3 class="tile-title">ABNT NBR ISO 13006 (Grupo BIIb)</h3>
+          <ul class="tech-list">
+            <li><span class="tech-code">6–10%</span><span>Absorção de água (placas cerâmicas prensadas a seco 6% &lt; Ev ≤ 10%).</span></li>
+            <li><span class="tech-code">≥ 18</span><span>Módulo de ruptura em N/mm²; carga ≥ 800 N (≥ 7,5 mm) ou ≥ 500 N (&lt; 7,5 mm).</span></li>
+            <li><span class="tech-code">GL / GB</span><span>Superfície esmaltada; resistência a ácidos/álcalis ≥ GB e baixa conc. ≥ GLB.</span></li>
+            <li><span class="tech-code">Classe ≥ 3</span><span>Resistência a manchas; expansão por umidade ≤ 0,6 mm/m; resistente a gretagem.</span></li>
+            <li><span class="tech-code">±0,4%</span><span>Variação dimensional e planaridade em produtos Retificados (vs. ±0,6% Bold).</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tile table-tile" style="margin-top: var(--space-md);">
+        <h3 class="tile-title" style="margin-bottom: var(--space-sm);">Tabela de embalagem e palletização (Catálogo 2023)</h3>
+        <table class="eng-table">
+          <thead>
+            <tr>
+              <th>Formato (cm)</th>
+              <th>Borda</th>
+              <th>Junta mín.</th>
+              <th style="text-align:right;">m² / caixa</th>
+              <th style="text-align:right;">Peças / cx</th>
+              <th style="text-align:right;">Espessura</th>
+              <th style="text-align:right;">Peso / cx</th>
+              <th style="text-align:right;">Caixas / pallet</th>
+              <th style="text-align:right;">m² / pallet</th>
+            </tr>
+          </thead>
+          <tbody id="packing-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Fontes: Tabela Engenharia IDEALLE — PE / BA (Maio/2026) e Catálogo Idealle 2023 (Cerâmica Carmelo Fior). Os preços exibidos correspondem ao Preço 56 (R$/m²). As visualizações de peças e paginações são representações gráficas ilustrativas baseadas nas especificações oficiais de formato, acabamento, relevo e variação tonal do catálogo.
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Packing & Logistics specs from Catalogo 2023 ---
+    const PACKING_SPECS = {
+      '20x60': { edge: `Bold`, jointMm: 3, sqmPerBox: 1.70, pcsPerBox: 14, thicknessMm: 8.5, weightKg: 25.95, boxesPerPallet: 42, sqmPerPallet: 71.40 },
+      '32x57': { edge: `Bold`, jointMm: 5, sqmPerBox: 2.03, pcsPerBox: 11, thicknessMm: 7.4, weightKg: 28.06, boxesPerPallet: 40, sqmPerPallet: 81.20 },
+      '38x75': { edge: `Bold`, jointMm: 4, sqmPerBox: 2.00, pcsPerBox: 7, thicknessMm: 8.0, weightKg: 28.35, boxesPerPallet: 36, sqmPerPallet: 72.00 },
+      '45x45': { edge: `Bold`, jointMm: 5, sqmPerBox: 2.00, pcsPerBox: 10, thicknessMm: 7.2, weightKg: 26.60, boxesPerPallet: 56, sqmPerPallet: 112.00 },
+      '57x57': { edge: `Bold`, jointMm: 5, sqmPerBox: 2.59, pcsPerBox: 8, thicknessMm: 7.2, weightKg: 39.50, boxesPerPallet: 60, sqmPerPallet: 155.40 },
+      '62x62': { edge: `Bold`, jointMm: 5, sqmPerBox: 2.32, pcsPerBox: 6, thicknessMm: 8.0, weightKg: 33.75, boxesPerPallet: 30, sqmPerPallet: 69.60 },
+      '36x73': { edge: `RT`, jointMm: 2, sqmPerBox: 2.10, pcsPerBox: 8, thicknessMm: 8.0, weightKg: 30.64, boxesPerPallet: 36, sqmPerPallet: 75.60 },
+      '37x74': { edge: `RT`, jointMm: 2, sqmPerBox: 1.95, pcsPerBox: 7, thicknessMm: 8.0, weightKg: 27.30, boxesPerPallet: 40, sqmPerPallet: 78.00 },
+      '61x61': { edge: `RT`, jointMm: 2, sqmPerBox: 2.23, pcsPerBox: 6, thicknessMm: 8.0, weightKg: 32.55, boxesPerPallet: 32, sqmPerPallet: 71.36 },
+      '74x74': { edge: `RT`, jointMm: 2, sqmPerBox: 2.20, pcsPerBox: 4, thicknessMm: 8.5, weightKg: 37.20, boxesPerPallet: 32, sqmPerPallet: 70.40 },
+      '75x75': { edge: `RT`, jointMm: 2, sqmPerBox: 2.25, pcsPerBox: 4, thicknessMm: 8.5, weightKg: 35.95, boxesPerPallet: 32, sqmPerPallet: 72.00 },
+      '56x100': { edge: `RT`, jointMm: 2, sqmPerBox: null, pcsPerBox: null, thicknessMm: null, weightKg: null, boxesPerPallet: null, sqmPerPallet: null },
+      '80x80': { edge: `RT`, jointMm: 2, sqmPerBox: null, pcsPerBox: null, thicknessMm: null, weightKg: null, boxesPerPallet: null, sqmPerPallet: null },
+      '90x90': { edge: `RT`, jointMm: 2, sqmPerBox: null, pcsPerBox: null, thicknessMm: null, weightKg: null, boxesPerPallet: null, sqmPerPallet: null }
+    };
+
+    const USAGE_INFO = {
+      'LA': `LA — Indicado para paredes internas e externas cobertas.`,
+      'LB': `LB — Indicado para ambientes residenciais internos (exceto varandas e garagens sem acesso à rua) e locais LA.`,
+      'LC': `LC — Indicado para ambientes residenciais e comerciais internos sem acesso direto para a rua (inclui LB).`,
+      'LCI': `LCI — Uso residencial e comercial interno conforme especificação de linha do Catálogo 2023.`,
+      'LD': `LD — Indicado para ambientes residenciais e comerciais com acesso direto para a rua, exceto calçadas.`,
+      'LE': `LE — Indicado para ambientes planos: residenciais e comerciais internos e externos.`
+    };
+
+    // --- Unified Catalog Dataset (Tabela Engenharia Maio/2026 + Catálogo 2023) ---
+    const CATALOG_DATA = [
+      // 80x80 Polido Porcelanato Carmelo Fior (Tabela 2026)
+      { code: `899005`, name: `Carrara Branco RT`, format: `80x80`, formatGroup: `80x80`, brand: `Carmelo Fior Porcelanato`, edge: `RT`, finish: `Polido`, price56: 64.79, usage: `LC`, variation: 3, faces: 6, relief: false, sa: false, style: `marble-white`, board: null, ratio: [1, 1] },
+      { code: `899007`, name: `Rodes Bege MRE RT`, format: `80x80`, formatGroup: `80x80`, brand: `Carmelo Fior Porcelanato`, edge: `RT`, finish: `MRE`, price56: 67.64, usage: `LE`, variation: 3, faces: 6, relief: false, sa: false, style: `stone-beige`, board: null, ratio: [1, 1] },
+      { code: `899004`, name: `Rodes Bege RT`, format: `80x80`, formatGroup: `80x80`, brand: `Carmelo Fior Porcelanato`, edge: `RT`, finish: `Polido`, price56: 64.79, usage: `LC`, variation: 3, faces: 6, relief: false, sa: false, style: `stone-beige`, board: null, ratio: [1, 1] },
+      { code: `899001`, name: `Rodes Chumbo RT`, format: `80x80`, formatGroup: `80x80`, brand: `Carmelo Fior Porcelanato`, edge: `RT`, finish: `Polido`, price56: 64.79, usage: `LC`, variation: 3, faces: 6, relief: false, sa: false, style: `stone-charcoal`, board: null, ratio: [1, 1] },
+      { code: `899006`, name: `Rodes Cimento MRE RT`, format: `80x80`, formatGroup: `80x80`, brand: `Carmelo Fior Porcelanato`, edge: `RT`, finish: `MRE`, price56: 67.64, usage: `LE`, variation: 3, faces: 6, relief: false, sa: false, style: `concrete-gray`, board: null, ratio: [1, 1] },
+      { code: `899000`, name: `Rodes Cimento RT`, format: `80x80`, formatGroup: `80x80`, brand: `Carmelo Fior Porcelanato`, edge: `RT`, finish: `Polido`, price56: 64.79, usage: `LC`, variation: 3, faces: 6, relief: false, sa: false, style: `concrete-gray`, board: null, ratio: [1, 1] },
+      { code: `899002`, name: `Rodes Cinza RT`, format: `80x80`, formatGroup: `80x80`, brand: `Carmelo Fior Porcelanato`, edge: `RT`, finish: `Polido`, price56: 64.79, usage: `LC`, variation: 3, faces: 6, relief: false, sa: false, style: `stone-gray`, board: null, ratio: [1, 1] },
+      { code: `899003`, name: `Rodes Gelo RT`, format: `80x80`, formatGroup: `80x80`, brand: `Carmelo Fior Porcelanato`, edge: `RT`, finish: `Polido`, price56: 64.79, usage: `LC`, variation: 3, faces: 6, relief: false, sa: false, style: `stone-ice`, board: null, ratio: [1, 1] },
+
+      // 90x90 RT (Tabela 2026)
+      { code: `23803`, name: `Fortunata Plus MRE RT`, format: `90x90`, formatGroup: `90x90`, brand: `Idealle`, edge: `RT`, finish: `MRE`, price56: 34.08, usage: `LE`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-warm`, board: null, ratio: [1, 1] },
+      { code: `23806`, name: `Lelis Plus RT`, format: `90x90`, formatGroup: `90x90`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 31.11, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-light`, board: null, ratio: [1, 1] },
+      { code: `23802`, name: `Livina Plus RT`, format: `90x90`, formatGroup: `90x90`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 32.60, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `marble-cream`, board: null, ratio: [1, 1] },
+      { code: `23801`, name: `Narbona Plus RT`, format: `90x90`, formatGroup: `90x90`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 31.11, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `concrete-light`, board: null, ratio: [1, 1] },
+      { code: `23401`, name: `Narbona Soft RT`, format: `90x90`, formatGroup: `90x90`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 33.80, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `concrete-light`, board: null, ratio: [1, 1] },
+      { code: `23811`, name: `Select Aurea Plus RT`, format: `90x90`, formatGroup: `90x90`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 32.60, usage: `LC`, variation: 3, faces: 6, relief: false, sa: false, style: `marble-gold`, board: null, ratio: [1, 1] },
+      { code: `23810`, name: `Select Luminis Plus RT`, format: `90x90`, formatGroup: `90x90`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 32.60, usage: `LC`, variation: 3, faces: 6, relief: false, sa: false, style: `marble-white`, board: null, ratio: [1, 1] },
+      { code: `23809`, name: `Select White Plus RT`, format: `90x90`, formatGroup: `90x90`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 31.11, usage: `LC`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: null, ratio: [1, 1] },
+      { code: `23804`, name: `Serene Plus RT`, format: `90x90`, formatGroup: `90x90`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 31.11, usage: `LC`, variation: 2, faces: 4, relief: false, sa: false, style: `stone-ice`, board: null, ratio: [1, 1] },
+      { code: `23400`, name: `Serene Soft RT`, format: `90x90`, formatGroup: `90x90`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 33.80, usage: `LC`, variation: 2, faces: 4, relief: false, sa: false, style: `stone-ice`, board: null, ratio: [1, 1] },
+      { code: `23800`, name: `Varena Plus RT`, format: `90x90`, formatGroup: `90x90`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 31.11, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-gray`, board: null, ratio: [1, 1] },
+      { code: `23805`, name: `Verne Plus RT`, format: `90x90`, formatGroup: `90x90`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 32.60, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-beige`, board: null, ratio: [1, 1] },
+      { code: `23808`, name: `Vinci Plus MRE RT`, format: `90x90`, formatGroup: `90x90`, brand: `Idealle`, edge: `RT`, finish: `MRE`, price56: 31.11, usage: `LE`, variation: 3, faces: 4, relief: false, sa: false, style: `concrete-gray`, board: null, ratio: [1, 1] },
+
+      // 56x100 AC RT (Tabela 2026)
+      { code: `25801`, name: `Atrato AC RT`, format: `56x100`, formatGroup: `56x100`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 34.08, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-warm`, board: null, ratio: [0.56, 1] },
+      { code: `25802`, name: `Chicago AC RT`, format: `56x100`, formatGroup: `56x100`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 32.60, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `concrete-gray`, board: null, ratio: [0.56, 1] },
+      { code: `25804`, name: `Clarence AC RT`, format: `56x100`, formatGroup: `56x100`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 32.60, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `marble-cream`, board: null, ratio: [0.56, 1] },
+      { code: `25803`, name: `Drava AC RT`, format: `56x100`, formatGroup: `56x100`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 32.60, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-gray`, board: null, ratio: [0.56, 1] },
+      { code: `25800`, name: `Fraser AC RT`, format: `56x100`, formatGroup: `56x100`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 34.08, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-beige`, board: null, ratio: [0.56, 1] },
+
+      // 75x75 (Tabela 2026 + Catalogo 2023)
+      { code: `20806`, name: `Chicago Plus`, format: `75x75`, formatGroup: `75x75`, brand: `Idealle`, edge: `RT`, finish: `Polido`, price56: 28.01, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `concrete-gray`, board: null, ratio: [1, 1] },
+      { code: `20700`, name: `Clean (Clean AC RT)`, format: `75x75`, formatGroup: `75x75`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 26.53, usage: `LCI`, variation: 1, faces: 1, relief: false, sa: true, style: `mono-white`, board: `Prancha 8 (Linha Coordenada)`, ratio: [1, 1] },
+      { code: `20807`, name: `Piazza`, format: `75x75`, formatGroup: `75x75`, brand: `Idealle`, edge: `RT`, finish: `Polido`, price56: 28.01, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-beige`, board: null, ratio: [1, 1] },
+
+      // 74x74 PO RT + 36x73 PO RT (Tabela 2026 + Catalogo 2023)
+      { code: `20105`, name: `Baviera PO RT`, format: `74x74`, formatGroup: `74x74`, brand: `Idealle`, edge: `RT`, finish: `Polido`, price56: 44.43, usage: `LB`, variation: 3, faces: 4, relief: false, sa: true, style: `marble-cream`, board: `Catálogo 2023 (74x74 PO)`, ratio: [1, 1] },
+      { code: `20108`, name: `Bellavista PO RT`, format: `74x74`, formatGroup: `74x74`, brand: `Idealle`, edge: `RT`, finish: `Polido`, price56: 42.90, usage: `LB`, variation: 3, faces: 4, relief: false, sa: true, style: `marble-white`, board: null, ratio: [1, 1] },
+      { code: `20100`, name: `Breda PO RT`, format: `74x74`, formatGroup: `74x74`, brand: `Idealle`, edge: `RT`, finish: `Polido`, price56: 42.90, usage: `LB`, variation: 3, faces: 4, relief: false, sa: true, style: `marble-gold`, board: null, ratio: [1, 1] },
+      { code: `20102`, name: `Lisboa PO RT`, format: `74x74`, formatGroup: `74x74`, brand: `Idealle`, edge: `RT`, finish: `Polido`, price56: 42.90, usage: `LB`, variation: 3, faces: 4, relief: false, sa: true, style: `stone-warm`, board: `Catálogo 2023 (74x74 PO)`, ratio: [1, 1] },
+      { code: `20107`, name: `Baldonia PO RT`, format: `74x74`, formatGroup: `74x74`, brand: `Idealle`, edge: `RT`, finish: `Polido`, price56: null, usage: `LB`, variation: 4, faces: 6, relief: false, sa: true, style: `marble-cream`, board: `Catálogo 2023 (74x74 PO)`, ratio: [1, 1] },
+      { code: `20200`, name: `Clean PO RT`, format: `74x74`, formatGroup: `74x74`, brand: `Idealle`, edge: `RT`, finish: `Polido`, price56: null, usage: `LB`, variation: 1, faces: 1, relief: false, sa: true, style: `mono-white`, board: `Catálogo 2023 (74x74 PO)`, ratio: [1, 1] },
+      { code: `21100`, name: `Baviera PO RT`, format: `36x73`, formatGroup: `36x73`, brand: `Idealle`, edge: `RT`, finish: `Polido`, price56: null, usage: `LB`, variation: 3, faces: 4, relief: false, sa: true, style: `marble-cream`, board: `Catálogo 2023 (36x73 PO)`, ratio: [0.49, 1] },
+      { code: `21200`, name: `Clean PO RT`, format: `36x73`, formatGroup: `36x73`, brand: `Idealle`, edge: `RT`, finish: `Polido`, price56: null, usage: `LB`, variation: 1, faces: 1, relief: false, sa: true, style: `mono-white`, board: `Catálogo 2023 (36x73 PO)`, ratio: [0.49, 1] },
+
+      // 62x62 Bold & 61x61 RT (Tabela 2026 + Catalogo 2023)
+      { code: `28343`, name: `Camerotta White Plus`, format: `62x62`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 21.24, usage: `LCI`, variation: 4, faces: 6, relief: false, sa: false, style: `marble-white`, board: `Prancha 4 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `28818`, name: `Camerotta White Plus RT`, format: `61x61`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `RT`, finish: `Brilhante`, price56: 25.46, usage: `LCI`, variation: 4, faces: 6, relief: false, sa: false, style: `marble-white`, board: `Prancha 4 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `28336`, name: `Chicago Plus`, format: `62x62`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 21.24, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `concrete-gray`, board: null, ratio: [1, 1] },
+      { code: `28811`, name: `Chicago Plus RT`, format: `61x61`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 24.51, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `concrete-gray`, board: null, ratio: [1, 1] },
+      { code: `28345`, name: `Chicago Mate Plus`, format: `62x62`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 21.23, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `concrete-light`, board: null, ratio: [1, 1] },
+      { code: `28821`, name: `Chicago Mate Plus RT`, format: `61x61`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 24.51, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `concrete-light`, board: null, ratio: [1, 1] },
+      { code: `28332`, name: `Piazza Plus`, format: `62x62`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 21.24, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-beige`, board: null, ratio: [1, 1] },
+      { code: `28808`, name: `Piazza Plus RT`, format: `61x61`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 25.46, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-beige`, board: null, ratio: [1, 1] },
+      { code: `28316`, name: `Sienito Plus MRE`, format: `62x62`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `Bold`, finish: `MRE`, price56: 21.23, usage: `LE`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-charcoal`, board: null, ratio: [1, 1] },
+      { code: `28820`, name: `Sienito Plus MRE RT`, format: `61x61`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `RT`, finish: `MRE`, price56: 25.45, usage: `LE`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-charcoal`, board: null, ratio: [1, 1] },
+      { code: `28346`, name: `Sisal Plus`, format: `62x62`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 21.23, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-warm`, board: null, ratio: [1, 1] },
+      { code: `28822`, name: `Sisal Plus RT`, format: `61x61`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 24.51, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-warm`, board: null, ratio: [1, 1] },
+      { code: `28334`, name: `Trentino Plus`, format: `62x62`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 21.24, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-gray`, board: null, ratio: [1, 1] },
+      { code: `28810`, name: `Trentino Plus RT`, format: `61x61`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 24.51, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-gray`, board: null, ratio: [1, 1] },
+      // Catalogo 2023 only in 61x61 / 62x62
+      { code: `28819`, name: `Colmar Plus RT`, format: `61x61`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: null, usage: `LCI`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-gray`, board: `Prancha 3 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `28344`, name: `Colmar Plus`, format: `62x62`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: null, usage: `LCI`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-gray`, board: `Prancha 3 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `28817`, name: `Estoril Plus MRE RT`, format: `61x61`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `RT`, finish: `MRE`, price56: null, usage: `LE`, variation: 3, faces: 4, relief: true, sa: false, style: `stone-warm`, board: `Prancha 3 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `28340`, name: `Estoril Plus MRE`, format: `62x62`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `Bold`, finish: `MRE`, price56: null, usage: `LE`, variation: 3, faces: 4, relief: true, sa: false, style: `stone-warm`, board: `Prancha 3 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `28816`, name: `Seleto Plus AD RT`, format: `61x61`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `RT`, finish: `MRE`, price56: null, usage: `LE`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-beige`, board: `Prancha 3 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `28815`, name: `Angelim Plus RT`, format: `61x61`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: null, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `wood-warm`, board: `Prancha 3 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `28701`, name: `Clean Mate Plus RT`, format: `61x61`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: null, usage: `LCI`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: `Prancha 8 (Linha Coordenada)`, ratio: [1, 1] },
+      { code: `28001`, name: `Clean Mate Plus`, format: `62x62`, formatGroup: `61x61-62x62`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: null, usage: `LCI`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: `Prancha 8 (Linha Coordenada)`, ratio: [1, 1] },
+
+      // 57x57 Bold (Tabela 2026 + Catalogo 2023)
+      { code: `23300`, name: `Bolt MRE`, format: `57x57`, formatGroup: `57x57`, brand: `Idealle`, edge: `Bold`, finish: `MRE`, price56: 21.48, usage: `LE`, variation: 4, faces: 4, relief: true, sa: false, style: `stone-charcoal`, board: `Prancha 6 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `23000`, name: `Clean`, format: `57x57`, formatGroup: `57x57`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 20.13, usage: `LCI`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: `Prancha 6 e 8 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `23301`, name: `Minerati MRE`, format: `57x57`, formatGroup: `57x57`, brand: `Idealle`, edge: `Bold`, finish: `MRE`, price56: 21.48, usage: `LE`, variation: 4, faces: 4, relief: true, sa: false, style: `stone-gray`, board: `Prancha 6 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `23304`, name: `Vino`, format: `57x57`, formatGroup: `57x57`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 20.13, usage: `LCI`, variation: 4, faces: 6, relief: false, sa: false, style: `relief-wine`, board: `Prancha 6 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `23306`, name: `Espanha`, format: `57x57`, formatGroup: `57x57`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 20.13, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-warm`, board: null, ratio: [1, 1] },
+      { code: `23307`, name: `Noble`, format: `57x57`, formatGroup: `57x57`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 21.48, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `marble-cream`, board: null, ratio: [1, 1] },
+      { code: `23302`, name: `Cavenag`, format: `57x57`, formatGroup: `57x57`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: null, usage: `LCI`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-beige`, board: `Prancha 6 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `23303`, name: `Milan`, format: `57x57`, formatGroup: `57x57`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: null, usage: `LCI`, variation: 4, faces: 4, relief: false, sa: false, style: `concrete-gray`, board: `Prancha 6 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `23305`, name: `Bronx`, format: `57x57`, formatGroup: `57x57`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: null, usage: `LCI`, variation: 3, faces: 4, relief: false, sa: false, style: `concrete-light`, board: `Prancha 6 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `23020`, name: `Clean Mate`, format: `57x57`, formatGroup: `57x57`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: null, usage: `LCI`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: `Prancha 6 e 8 (Catálogo 2023)`, ratio: [1, 1] },
+
+      // 45x45 Bold (Tabela 2026 + Catalogo 2023)
+      { code: `22044`, name: `Baltmore`, format: `45x45`, formatGroup: `45x45`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 17.99, usage: `LCI`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-beige`, board: `Prancha 8 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `22056`, name: `Clean Mate Plus`, format: `45x45`, formatGroup: `45x45`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 19.65, usage: `LCI`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: `Prancha 8 (Linha Coordenada)`, ratio: [1, 1] },
+      { code: `22069`, name: `Clean Plus`, format: `45x45`, formatGroup: `45x45`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 19.65, usage: `LCI`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: `Prancha 8 (Linha Coordenada)`, ratio: [1, 1] },
+      { code: `22058`, name: `Croata Bege Plus`, format: `45x45`, formatGroup: `45x45`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 20.31, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-beige`, board: null, ratio: [1, 1] },
+      { code: `22063`, name: `Espanha`, format: `45x45`, formatGroup: `45x45`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 17.99, usage: `LC`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-warm`, board: `Prancha 8 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `22337`, name: `Linq`, format: `45x45`, formatGroup: `45x45`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 19.65, usage: `LCI`, variation: 3, faces: 4, relief: false, sa: false, style: `stone-gray`, board: `Prancha 7 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `22328`, name: `London Gray`, format: `45x45`, formatGroup: `45x45`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 19.65, usage: `LC`, variation: 4, faces: 8, relief: false, sa: false, style: `concrete-gray`, board: `Prancha 7 (Catálogo 2023)`, ratio: [1, 1] },
+      { code: `22070`, name: `Linq Colonial`, format: `45x45`, formatGroup: `45x45`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: null, usage: `LCI`, variation: 2, faces: 1, relief: false, sa: false, style: `terracotta-warm`, board: `Prancha 8 (Catálogo 2023)`, ratio: [1, 1] },
+
+      // 38x75 Bold & 37x74 RT (Tabela 2026 + Catalogo 2023)
+      { code: `21313`, name: `Arles Rustic Plus`, format: `38x75`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 22.50, usage: `LA`, variation: 3, faces: 4, relief: true, sa: true, style: `stone-warm`, board: null, ratio: [0.51, 1] },
+      { code: `21813`, name: `Arles Rustic Plus RT`, format: `37x74`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 28.13, usage: `LA`, variation: 3, faces: 4, relief: true, sa: true, style: `stone-warm`, board: null, ratio: [0.5, 1] },
+      { code: `21806`, name: `Berlim Plus RT`, format: `37x74`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 28.12, usage: `LA`, variation: 3, faces: 4, relief: false, sa: false, style: `concrete-gray`, board: null, ratio: [0.5, 1] },
+      { code: `21309`, name: `Camerotta White`, format: `38x75`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 22.14, usage: `LA`, variation: 4, faces: 6, relief: false, sa: false, style: `marble-white`, board: null, ratio: [0.51, 1] },
+      { code: `21807`, name: `Camerotta White Plus RT`, format: `37x74`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `RT`, finish: `Brilhante`, price56: 28.12, usage: `LA`, variation: 4, faces: 6, relief: false, sa: false, style: `marble-white`, board: null, ratio: [0.5, 1] },
+      { code: `21000`, name: `Clean Mate Plus`, format: `38x75`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 22.14, usage: `LCI`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: `Prancha 8 (Linha Coordenada)`, ratio: [0.51, 1] },
+      { code: `21700`, name: `Clean Mate Plus RT`, format: `37x74`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 26.25, usage: `LCI`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: `Prancha 8 (Linha Coordenada)`, ratio: [0.5, 1] },
+      { code: `21001`, name: `Clean Plus`, format: `38x75`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 22.14, usage: `LCI`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: `Prancha 8 (Linha Coordenada)`, ratio: [0.51, 1] },
+      { code: `21701`, name: `Clean Plus RT`, format: `37x74`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `RT`, finish: `Brilhante`, price56: 26.25, usage: `LCI`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: `Prancha 8 (Linha Coordenada)`, ratio: [0.5, 1] },
+      { code: `21300`, name: `Navigli Lux Plus`, format: `38x75`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 22.14, usage: `LA`, variation: 2, faces: 1, relief: true, sa: true, style: `relief-light`, board: `Catálogo 2023 (38x75)`, ratio: [0.51, 1] },
+      { code: `21804`, name: `Navigli Lux Plus RT`, format: `37x74`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `RT`, finish: `Brilhante`, price56: 28.12, usage: `LA`, variation: 2, faces: 1, relief: true, sa: true, style: `relief-light`, board: `Catálogo 2023 (37x74 RT)`, ratio: [0.5, 1] },
+      { code: `21805`, name: `Navigli Plus RT`, format: `37x74`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: 28.12, usage: `LA`, variation: 2, faces: 1, relief: true, sa: true, style: `relief-light`, board: null, ratio: [0.5, 1] },
+      { code: `21316`, name: `Select Aurea Plus`, format: `38x75`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 22.50, usage: `LA`, variation: 3, faces: 6, relief: false, sa: false, style: `marble-gold`, board: null, ratio: [0.51, 1] },
+      { code: `21315`, name: `Select Luminis Plus`, format: `38x75`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 22.50, usage: `LA`, variation: 3, faces: 6, relief: false, sa: false, style: `marble-white`, board: null, ratio: [0.51, 1] },
+      { code: `21314`, name: `Select White Plus`, format: `38x75`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 22.15, usage: `LA`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: null, ratio: [0.51, 1] },
+      // Catalogo 2023 only Arles family
+      { code: `21811`, name: `Arles Gray Plus RT`, format: `37x74`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: null, usage: `LA`, variation: 3, faces: 4, relief: true, sa: true, style: `stone-gray`, board: `Prancha 2 (Catálogo 2023)`, ratio: [0.5, 1] },
+      { code: `21311`, name: `Arles Gray Plus`, format: `38x75`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: null, usage: `LA`, variation: 3, faces: 4, relief: true, sa: true, style: `stone-gray`, board: `Prancha 2 (Catálogo 2023)`, ratio: [0.51, 1] },
+      { code: `21702`, name: `Arles Clean Plus RT`, format: `37x74`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: null, usage: `LA`, variation: 1, faces: 1, relief: true, sa: true, style: `mono-white`, board: `Catálogo 2023 (37x74 RT)`, ratio: [0.5, 1] },
+      { code: `21003`, name: `Arles Clean Plus`, format: `38x75`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: null, usage: `LA`, variation: 1, faces: 1, relief: true, sa: true, style: `mono-white`, board: `Catálogo 2023 (38x75)`, ratio: [0.51, 1] },
+      { code: `21810`, name: `Arles Beige Plus RT`, format: `37x74`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `RT`, finish: `Acetinado`, price56: null, usage: `LA`, variation: 3, faces: 4, relief: true, sa: true, style: `stone-beige`, board: `Catálogo 2023 (37x74 RT)`, ratio: [0.5, 1] },
+      { code: `21310`, name: `Arles Beige Plus`, format: `38x75`, formatGroup: `37x74-38x75`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: null, usage: `LA`, variation: 3, faces: 4, relief: true, sa: true, style: `stone-beige`, board: `Catálogo 2023 (38x75)`, ratio: [0.51, 1] },
+
+      // 32x57 Bold (Tabela 2026 + Catalogo 2023)
+      { code: `24319`, name: `Bello`, format: `32x57`, formatGroup: `32x57`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 18.16, usage: `LA`, variation: 1, faces: 1, relief: true, sa: true, style: `relief-light`, board: `Prancha 7 (Catálogo 2023)`, ratio: [0.56, 1] },
+      { code: `24055`, name: `Clean`, format: `32x57`, formatGroup: `32x57`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 18.16, usage: `LA`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: `Prancha 7 e 8 (Catálogo 2023)`, ratio: [0.56, 1] },
+      { code: `24052`, name: `Clean Mate Plus`, format: `32x57`, formatGroup: `32x57`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 20.13, usage: `LA`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: `Prancha 7 e 8 (Catálogo 2023)`, ratio: [0.56, 1] },
+      { code: `24051`, name: `Clean Plus`, format: `32x57`, formatGroup: `32x57`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 20.13, usage: `LA`, variation: 1, faces: 1, relief: false, sa: false, style: `mono-white`, board: `Prancha 7 e 8 (Catálogo 2023)`, ratio: [0.56, 1] },
+      { code: `24050`, name: `Itália`, format: `32x57`, formatGroup: `32x57`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 20.13, usage: `LA`, variation: 2, faces: 1, relief: false, sa: false, style: `stone-ice`, board: `Prancha 7 (Catálogo 2023)`, ratio: [0.56, 1] },
+      { code: `24065`, name: `Kraft White Plus`, format: `32x57`, formatGroup: `32x57`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 18.82, usage: `LA`, variation: 1, faces: 1, relief: true, sa: false, style: `relief-light`, board: `Prancha 7 (Catálogo 2023)`, ratio: [0.56, 1] },
+      { code: `24313`, name: `Odessa Beige`, format: `32x57`, formatGroup: `32x57`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 20.13, usage: `LC`, variation: 4, faces: 8, relief: false, sa: false, style: `stone-beige`, board: `Prancha 7 (Catálogo 2023)`, ratio: [0.56, 1] },
+      { code: `24346`, name: `Tato`, format: `32x57`, formatGroup: `32x57`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 18.16, usage: `LA`, variation: 2, faces: 1, relief: true, sa: true, style: `relief-taupe`, board: `Prancha 7 (Catálogo 2023)`, ratio: [0.56, 1] },
+      { code: `24347`, name: `Vino`, format: `32x57`, formatGroup: `32x57`, brand: `Idealle`, edge: `Bold`, finish: `Brilhante`, price56: 18.16, usage: `LA`, variation: 4, faces: 6, relief: false, sa: false, style: `relief-wine`, board: `Prancha 7 e 8 (Catálogo 2023)`, ratio: [0.56, 1] },
+
+      // 20x60 Bold (Tabela 2026 + Catalogo 2023)
+      { code: `29304`, name: `Dayton Classic`, format: `20x60`, formatGroup: `20x60`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 26.48, usage: `LCI`, variation: 4, faces: 8, relief: true, sa: true, style: `wood-oak`, board: null, ratio: [0.34, 1] },
+      { code: `29305`, name: `Carson Kona`, format: `20x60`, formatGroup: `20x60`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 26.48, usage: `LB`, variation: 4, faces: 8, relief: true, sa: true, style: `wood-dark`, board: `Prancha 5 (Catálogo 2023)`, ratio: [0.34, 1] },
+      { code: `29306`, name: `Carson Timberland`, format: `20x60`, formatGroup: `20x60`, brand: `Idealle`, edge: `Bold`, finish: `Acetinado`, price56: 26.48, usage: `LCI`, variation: 4, faces: 8, relief: true, sa: true, style: `wood-warm`, board: `Prancha 5 (Catálogo 2023)`, ratio: [0.34, 1] }
+    ];
+
+    // Paired items for direct Bold vs RT chart/panel
+    const PAIRED_COMPARISONS = [
+      { name: `Camerotta White Plus`, formatLabel: `62x62 / 61x61`, boldCode: `28343`, rtCode: `28818` },
+      { name: `Chicago Plus`, formatLabel: `62x62 / 61x61`, boldCode: `28336`, rtCode: `28811` },
+      { name: `Sienito Plus MRE`, formatLabel: `62x62 / 61x61`, boldCode: `28316`, rtCode: `28820` },
+      { name: `Arles Rustic Plus`, formatLabel: `38x75 / 37x74`, boldCode: `21313`, rtCode: `21813` },
+      { name: `Clean Mate Plus`, formatLabel: `38x75 / 37x74`, boldCode: `21000`, rtCode: `21700` },
+      { name: `Navigli Lux Plus`, formatLabel: `38x75 / 37x74`, boldCode: `21300`, rtCode: `21804` }
+    ];
+
+    // App State
+    let appState = {
+      selectedCode: `28818`,
+      viewMode: `grid`,
+      filters: {
+        search: ``,
+        format: `all`,
+        finish: `all`,
+        source: `priced`,
+        sort: `format-desc`
+      },
+      simLayout: `alinhado`,
+      simGrout: `platinum`,
+      budgetItems: []
+    };
+
+    // --- Formatting helpers ---
+    function formatBRL(val) {
+      if (val === null || val === undefined || isNaN(val)) return `Sob consulta`;
+      return `R$ ` + Number(val).toFixed(2).replace(`.`, `,`);
+    }
+
+    function formatNum(val, dec) {
+      return Number(val).toFixed(dec).replace(`.`, `,`);
+    }
+
+    function getProductByCode(code) {
+      return CATALOG_DATA.find(function(item) { return item.code === code; }) || CATALOG_DATA[0];
+    }
+
+    function getPaletteTokens(styleKey) {
+      const map = {
+        'marble-white': { a: `var(--tile-marble-white-a)`, b: `var(--tile-marble-white-b)`, accent: `var(--tile-marble-white-vein)`, kind: `marble` },
+        'marble-cream': { a: `var(--tile-marble-cream-a)`, b: `var(--tile-marble-cream-b)`, accent: `var(--tile-marble-cream-vein)`, kind: `marble` },
+        'marble-gold': { a: `var(--tile-marble-gold-a)`, b: `var(--tile-marble-gold-b)`, accent: `var(--tile-marble-gold-vein)`, kind: `marble` },
+        'stone-ice': { a: `var(--tile-stone-ice-a)`, b: `var(--tile-stone-ice-b)`, accent: `var(--tile-stone-ice-grain)`, kind: `stone` },
+        'stone-light': { a: `var(--tile-stone-light-a)`, b: `var(--tile-stone-light-b)`, accent: `var(--tile-stone-light-grain)`, kind: `stone` },
+        'stone-beige': { a: `var(--tile-stone-beige-a)`, b: `var(--tile-stone-beige-b)`, accent: `var(--tile-stone-beige-grain)`, kind: `stone` },
+        'stone-warm': { a: `var(--tile-stone-warm-a)`, b: `var(--tile-stone-warm-b)`, accent: `var(--tile-stone-warm-grain)`, kind: `stone` },
+        'stone-gray': { a: `var(--tile-stone-gray-a)`, b: `var(--tile-stone-gray-b)`, accent: `var(--tile-stone-gray-grain)`, kind: `stone` },
+        'stone-charcoal': { a: `var(--tile-stone-charcoal-a)`, b: `var(--tile-stone-charcoal-b)`, accent: `var(--tile-stone-charcoal-grain)`, kind: `stone` },
+        'concrete-light': { a: `var(--tile-concrete-light-a)`, b: `var(--tile-concrete-light-b)`, accent: `var(--tile-concrete-light-grain)`, kind: `concrete` },
+        'concrete-gray': { a: `var(--tile-concrete-gray-a)`, b: `var(--tile-concrete-gray-b)`, accent: `var(--tile-concrete-gray-grain)`, kind: `concrete` },
+        'wood-oak': { a: `var(--tile-wood-oak-a)`, b: `var(--tile-wood-oak-b)`, accent: `var(--tile-wood-oak-grain)`, kind: `wood` },
+        'wood-warm': { a: `var(--tile-wood-warm-a)`, b: `var(--tile-wood-warm-b)`, accent: `var(--tile-wood-warm-grain)`, kind: `wood` },
+        'wood-dark': { a: `var(--tile-wood-dark-a)`, b: `var(--tile-wood-dark-b)`, accent: `var(--tile-wood-dark-grain)`, kind: `wood` },
+        'mono-white': { a: `var(--tile-mono-white-a)`, b: `var(--tile-mono-white-b)`, accent: `var(--tile-mono-white-edge)`, kind: `mono` },
+        'relief-light': { a: `var(--tile-relief-light-a)`, b: `var(--tile-relief-light-b)`, accent: `var(--tile-relief-light-shadow)`, kind: `relief` },
+        'relief-taupe': { a: `var(--tile-relief-taupe-a)`, b: `var(--tile-relief-taupe-b)`, accent: `var(--tile-relief-taupe-shadow)`, kind: `relief` },
+        'relief-wine': { a: `var(--tile-relief-wine-a)`, b: `var(--tile-relief-wine-b)`, accent: `var(--tile-relief-wine-shadow)`, kind: `relief` },
+        'terracotta-warm': { a: `var(--tile-terracotta-a)`, b: `var(--tile-terracotta-b)`, accent: `var(--tile-terracotta-grain)`, kind: `stone` }
+      };
+      return map[styleKey] || map['stone-light'];
+    }
+
+    // --- Procedural SVG Tile Artwork (No inline hex colors, uses CSS tokens) ---
+    function buildTileSvg(item, widthPx, heightPx, faceIdx) {
+      const pal = getPaletteTokens(item.style);
+      const gradId = `g-${item.code}-${faceIdx || 0}`;
+      const isGlossy = item.finish === `Polido` || item.finish === `Brilhante`;
+      const isMre = item.finish === `MRE`;
+      const isBold = item.edge === `Bold`;
+      const rx = isBold ? 5 : 1;
+      const shift = ((faceIdx || 0) * 19) % 45;
+
+      let textureMarkup = ``;
+      if (pal.kind === `marble`) {
+        textureMarkup = `
+          <path d="M -10 ${22 + shift * 0.4} Q ${widthPx * 0.35} ${40 + shift * 0.3} ${widthPx * 0.65} ${18 + shift * 0.2} T ${widthPx + 10} ${heightPx * 0.72}" fill="none" stroke="${pal.accent}" stroke-width="1.6" opacity="0.55"/>
+          <path d="M ${widthPx * 0.12} ${heightPx + 8} Q ${widthPx * 0.45} ${heightPx * 0.55 - shift * 0.3} ${widthPx * 0.85} ${heightPx * 0.35}" fill="none" stroke="${pal.accent}" stroke-width="0.9" opacity="0.4"/>
+          <path d="M ${widthPx * 0.28} -6 Q ${widthPx * 0.52} ${heightPx * 0.35} ${widthPx * 0.75} ${heightPx + 8}" fill="none" stroke="${pal.accent}" stroke-width="0.7" opacity="0.32"/>
+        `;
+      } else if (pal.kind === `wood`) {
+        textureMarkup = `
+          <line x1="${widthPx * 0.18}" y1="0" x2="${widthPx * 0.22}" y2="${heightPx}" stroke="${pal.accent}" stroke-width="1.4" opacity="0.45"/>
+          <line x1="${widthPx * 0.42}" y1="0" x2="${widthPx * 0.39}" y2="${heightPx}" stroke="${pal.accent}" stroke-width="1" opacity="0.38"/>
+          <line x1="${widthPx * 0.68}" y1="0" x2="${widthPx * 0.72}" y2="${heightPx}" stroke="${pal.accent}" stroke-width="1.5" opacity="0.42"/>
+          <line x1="${widthPx * 0.86}" y1="0" x2="${widthPx * 0.84}" y2="${heightPx}" stroke="${pal.accent}" stroke-width="0.8" opacity="0.3"/>
+          <ellipse cx="${widthPx * 0.52}" cy="${heightPx * (0.35 + (shift % 25) * 0.01)}" rx="5" ry="11" fill="none" stroke="${pal.accent}" stroke-width="1.1" opacity="0.42"/>
+        `;
+      } else if (pal.kind === `relief` || item.relief) {
+        const step = 14;
+        let lines = ``;
+        for (let y = 10; y < heightPx; y += step) {
+          lines += `<path d="M 0 ${y} Q ${widthPx * 0.5} ${y + (y % 28 === 10 ? 5 : -5)} ${widthPx} ${y}" fill="none" stroke="${pal.accent}" stroke-width="1.3" opacity="0.48"/>`;
+        }
+        textureMarkup = lines;
+      } else if (pal.kind === `concrete` || pal.kind === `stone`) {
+        textureMarkup = `
+          <circle cx="${widthPx * 0.24}" cy="${heightPx * 0.28}" r="18" fill="${pal.accent}" opacity="0.16"/>
+          <circle cx="${widthPx * 0.72}" cy="${heightPx * 0.64}" r="24" fill="${pal.accent}" opacity="0.14"/>
+          <circle cx="${widthPx * 0.46}" cy="${heightPx * 0.8}" r="12" fill="${pal.accent}" opacity="0.18"/>
+          <line x1="0" y1="${heightPx * 0.55}" x2="${widthPx}" y2="${heightPx * 0.48}" stroke="${pal.accent}" stroke-width="0.9" opacity="0.22"/>
+        `;
+      } else {
+        textureMarkup = `<rect x="2" y="2" width="${widthPx - 4}" height="${heightPx - 4}" rx="${rx}" fill="none" stroke="${pal.accent}" stroke-width="1" opacity="0.65"/>`;
+      }
+
+      const mreOverlay = isMre
+        ? `<g opacity="0.32">
+             <circle cx="${widthPx * 0.2}" cy="${heightPx * 0.2}" r="1.1" fill="${pal.accent}"/>
+             <circle cx="${widthPx * 0.5}" cy="${heightPx * 0.3}" r="1.2" fill="${pal.accent}"/>
+             <circle cx="${widthPx * 0.8}" cy="${heightPx * 0.25}" r="1" fill="${pal.accent}"/>
+             <circle cx="${widthPx * 0.35}" cy="${heightPx * 0.65}" r="1.2" fill="${pal.accent}"/>
+             <circle cx="${widthPx * 0.7}" cy="${heightPx * 0.75}" r="1.1" fill="${pal.accent}"/>
+             <circle cx="${widthPx * 0.25}" cy="${heightPx * 0.85}" r="1" fill="${pal.accent}"/>
+           </g>`
+        : ``;
+
+      const sheenOverlay = isGlossy
+        ? `<polygon points="0,0 ${widthPx * 0.68},0 ${widthPx * 0.22},${heightPx} 0,${heightPx}" style="fill:var(--tile-gloss-sheen);" opacity="0.45"/>`
+        : ``;
+
+      const edgeStroke = isBold
+        ? `<rect x="1" y="1" width="${widthPx - 2}" height="${heightPx - 2}" rx="${rx}" fill="none" stroke="${pal.accent}" stroke-width="1.5" opacity="0.55"/>`
+        : `<rect x="0.5" y="0.5" width="${widthPx - 1}" height="${heightPx - 1}" rx="1" fill="none" stroke="${pal.accent}" stroke-width="0.8" opacity="0.45"/>`;
+
+      return `<svg viewBox="0 0 ${widthPx} ${heightPx}" width="${widthPx}" height="${heightPx}" aria-hidden="true" style="display:block; max-width:100%; max-height:100%; border-radius:${rx}px;">
+        <defs>
+          <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:${pal.a};"/>
+            <stop offset="100%" style="stop-color:${pal.b};"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="${widthPx}" height="${heightPx}" rx="${rx}" fill="url(#${gradId})"/>
+        ${textureMarkup}
+        ${mreOverlay}
+        ${sheenOverlay}
+        ${edgeStroke}
+      </svg>`;
+    }
+
+    function getCardTileDimensions(item) {
+      const maxH = 126;
+      const wRatio = item.ratio[0];
+      const hRatio = item.ratio[1];
+      if (wRatio === hRatio) {
+        return { w: 118, h: 118 };
+      }
+      const w = Math.max(46, Math.round(maxH * (wRatio / hRatio)));
+      return { w: w, h: maxH };
+    }
+
+    // --- Top KPIs & Charts ---
+    function renderOverview() {
+      const pricedItems = CATALOG_DATA.filter(function(i) { return i.price56 !== null; });
+      const unpricedCount = CATALOG_DATA.length - pricedItems.length;
+      const prices = pricedItems.map(function(i) { return i.price56; });
+      const minP = Math.min.apply(null, prices);
+      const maxP = Math.max.apply(null, prices);
+      const uniqueFormats = {};
+      CATALOG_DATA.forEach(function(i) { uniqueFormats[i.format] = true; });
+
+      // Calculate Bold vs RT average delta on paired formats (38x75/37x74 and 62x62/61x61)
+      let deltas = [];
+      PAIRED_COMPARISONS.forEach(function(p) {
+        const b = getProductByCode(p.boldCode);
+        const r = getProductByCode(p.rtCode);
+        if (b && r && b.price56 && r.price56) {
+          deltas.push(r.price56 - b.price56);
+        }
+      });
+      const avgDelta = deltas.reduce(function(acc, v) { return acc + v; }, 0) / (deltas.length || 1);
+
+      const elTotal = document.getElementById('kpi-total');
+      const elTotalSub = document.getElementById('kpi-total-sub');
+      const elRange = document.getElementById('kpi-price-range');
+      const elFormats = document.getElementById('kpi-formats');
+      const elDelta = document.getElementById('kpi-rt-delta');
+
+      if (elTotal) elTotal.textContent = String(CATALOG_DATA.length);
+      if (elTotalSub) elTotalSub.textContent = `${pricedItems.length} com Preço 56 · ${unpricedCount} complementares 2023`;
+      if (elRange) elRange.innerHTML = `${formatBRL(minP)} <span class="unit">a</span> ${formatBRL(maxP)}`;
+      if (elFormats) elFormats.textContent = String(Object.keys(uniqueFormats).length);
+      if (elDelta) elDelta.innerHTML = `+${formatBRL(avgDelta)} <span class="unit">/m²</span>`;
+
+      // Format chart
+      const formatGroups = [
+        { key: `80x80`, label: `80x80 PO`, kind: `porcelanato` },
+        { key: `74x74`, label: `74x74 PO`, kind: `ceramic` },
+        { key: `56x100`, label: `56x100 RT`, kind: `ceramic` },
+        { key: `90x90`, label: `90x90 RT`, kind: `ceramic` },
+        { key: `75x75`, label: `75x75 RT`, kind: `ceramic` },
+        { key: `37x74-38x75`, label: `37x74 / 38x75`, kind: `mixed` },
+        { key: `20x60`, label: `20x60 Régua`, kind: `ceramic` },
+        { key: `61x61-62x62`, label: `61x61 / 62x62`, kind: `mixed` },
+        { key: `57x57`, label: `57x57 Bold`, kind: `ceramic` },
+        { key: `45x45`, label: `45x45 Bold`, kind: `ceramic` },
+        { key: `32x57`, label: `32x57 Bold`, kind: `ceramic` }
+      ];
+
+      const chartContainer = document.getElementById('format-chart-bars');
+      if (chartContainer) {
+        let html = ``;
+        const maxScale = 70;
+        formatGroups.forEach(function(fg) {
+          const items = pricedItems.filter(function(i) { return i.formatGroup === fg.key; });
+          if (items.length === 0) return;
+          const vals = items.map(function(i) { return i.price56; });
+          const lo = Math.min.apply(null, vals);
+          const hi = Math.max.apply(null, vals);
+          const leftPct = (lo / maxScale) * 100;
+          const widthPct = Math.max(3.5, ((hi - lo) / maxScale) * 100);
+          const isActive = appState.filters.format === fg.key ? ` active` : ``;
+          const rangeText = lo === hi ? formatBRL(lo) : `${formatBRL(lo)} – ${formatBRL(hi)}`;
+          const barClass = fg.kind === `porcelanato` ? `porcelanato` : (fg.kind === `mixed` ? `mixed` : ``);
+
+          html += `<button type="button" class="format-bar-row${isActive}" onclick="filterByFormatChart('${fg.key}')" aria-label="Filtrar formato ${fg.label}">
+            <span class="format-bar-label">${fg.label}</span>
+            <span class="format-bar-track">
+              <span class="format-bar-range ${barClass}" style="left:${leftPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%;"></span>
+            </span>
+            <span class="format-bar-value">${rangeText}</span>
+          </button>`;
+        });
+        chartContainer.innerHTML = html;
+      }
+
+      // Paired Bold vs RT comparison list
+      const pairEl = document.getElementById('paired-comparison-list');
+      if (pairEl) {
+        let pHtml = ``;
+        PAIRED_COMPARISONS.forEach(function(p) {
+          const b = getProductByCode(p.boldCode);
+          const r = getProductByCode(p.rtCode);
+          if (!b || !r) return;
+          const diff = r.price56 - b.price56;
+          pHtml += `<div class="pair-item">
+            <div>
+              <div class="pair-item-name">${p.name}</div>
+              <div class="pair-item-meta">${p.formatLabel} · Cód. ${b.code} / ${r.code}</div>
+            </div>
+            <div class="pair-item-prices">
+              <span class="price-bold">${formatBRL(b.price56)}</span>
+              <span>→</span>
+              <span class="price-rt">${formatBRL(r.price56)}</span>
+              <span class="delta-pill">+${formatBRL(diff)}</span>
+            </div>
+          </div>`;
+        });
+        pairEl.innerHTML = pHtml;
+      }
+    }
+
+    // --- Filtering & Sorting ---
+    function getFilteredItems() {
+      const f = appState.filters;
+      const q = (f.search || ``).trim().toLowerCase();
+
+      let list = CATALOG_DATA.filter(function(item) {
+        if (f.source === `priced` && item.price56 === null) return false;
+        if (f.source === `catalog-only` && item.price56 !== null) return false;
+        if (f.source === `boards` && !item.board) return false;
+
+        if (f.format !== `all` && item.formatGroup !== f.format) return false;
+
+        if (f.finish !== `all`) {
+          if (f.finish === `RT` && item.edge !== `RT`) return false;
+          if (f.finish === `Bold` && item.edge !== `Bold`) return false;
+          if (f.finish === `Polido` && item.finish !== `Polido`) return false;
+          if (f.finish === `Acetinado` && item.finish !== `Acetinado`) return false;
+          if (f.finish === `Brilhante` && item.finish !== `Brilhante`) return false;
+          if (f.finish === `MRE` && item.finish !== `MRE`) return false;
+          if (f.finish === `Relevo` && !item.relief) return false;
+        }
+
+        if (q) {
+          const hay = `${item.code} ${item.name} ${item.format} ${item.brand} ${item.finish} ${item.edge}`.toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      const formatArea = function(fmt) {
+        const parts = fmt.split(`x`);
+        return Number(parts[0]) * Number(parts[1]);
+      };
+
+      list.sort(function(a, b) {
+        if (f.sort === `price-asc`) {
+          const pa = a.price56 !== null ? a.price56 : 9999;
+          const pb = b.price56 !== null ? b.price56 : 9999;
+          return pa - pb || a.name.localeCompare(b.name);
+        }
+        if (f.sort === `price-desc`) {
+          const pa = a.price56 !== null ? a.price56 : -1;
+          const pb = b.price56 !== null ? b.price56 : -1;
+          return pb - pa || a.name.localeCompare(b.name);
+        }
+        if (f.sort === `name-asc`) {
+          return a.name.localeCompare(b.name);
+        }
+        if (f.sort === `code-asc`) {
+          return Number(a.code) - Number(b.code);
+        }
+        // format-desc default
+        return formatArea(b.format) - formatArea(a.format) || (b.price56 || 0) - (a.price56 || 0) || a.name.localeCompare(b.name);
+      });
+
+      return list;
+    }
+
+    function renderCatalog() {
+      const items = getFilteredItems();
+      const countEl = document.getElementById('results-count');
+      if (countEl) {
+        countEl.textContent = `Mostrando ${items.length} de ${CATALOG_DATA.length} produtos`;
+      }
+
+      const gridEl = document.getElementById('catalog-grid');
+      const tableWrap = document.getElementById('catalog-table-wrap');
+      const tableBody = document.getElementById('catalog-table-body');
+      const emptyEl = document.getElementById('catalog-empty');
+
+      if (!gridEl || !tableWrap || !tableBody || !emptyEl) return;
+
+      if (items.length === 0) {
+        gridEl.classList.add('hidden');
+        tableWrap.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+
+      if (appState.viewMode === `grid`) {
+        gridEl.classList.remove('hidden');
+        tableWrap.classList.add('hidden');
+
+        let html = ``;
+        items.forEach(function(item) {
+          const dims = getCardTileDimensions(item);
+          const svg = buildTileSvg(item, dims.w, dims.h, 0);
+          const isSelected = appState.selectedCode === item.code ? ` selected-tile` : ``;
+          const priceHtml = item.price56 !== null
+            ? `<div class="product-price">${formatBRL(item.price56)} <span class="unit">/ m²</span></div>`
+            : `<div class="product-price unpriced">Sob consulta (Cat. 2023)</div>`;
+          const boardBadge = item.board ? `<span class="swatch-badge-board">${item.board.split(` (`)[0]}</span>` : ``;
+          const pack = PACKING_SPECS[item.format];
+          const boxText = pack && pack.sqmPerBox ? `${formatNum(pack.sqmPerBox, 2)} m²/cx` : item.brand;
+
+          html += `<article class="product-tile${isSelected}">
+            <div class="swatch-stage" onclick="selectProduct('${item.code}', true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectProduct('${item.code}', true);}" role="button" tabindex="0" aria-label="Inspecionar ${item.name} ${item.format}">
+              <span class="swatch-badge-top">${item.format} cm · ${item.edge}</span>
+              <div class="swatch-svg-wrap">${svg}</div>
+              ${boardBadge}
+            </div>
+            <div class="product-meta-row">
+              <span>Cód. ${item.code}</span>
+              <span>${boxText}</span>
+            </div>
+            <h3 class="product-name">${item.name}</h3>
+            <div class="product-price-row">
+              ${priceHtml}
+            </div>
+            <div class="product-chips">
+              <span class="chip">${item.finish}</span>
+              <span class="chip neutral">${item.usage} · V${item.variation}</span>
+              ${item.relief ? `<span class="chip accent">Relevo</span>` : ``}
+            </div>
+            <div class="product-actions">
+              <button type="button" class="link-more" onclick="selectProduct('${item.code}', true)" style="padding-left:0;">Inspecionar</button>
+              <button type="button" class="btn-primary btn-sm" onclick="addToBudget('${item.code}')">+ Orçamento</button>
+            </div>
+          </article>`;
+        });
+        gridEl.innerHTML = html;
+      } else {
+        gridEl.classList.add('hidden');
+        tableWrap.classList.remove('hidden');
+
+        let tHtml = ``;
+        items.forEach(function(item) {
+          const pack = PACKING_SPECS[item.format];
+          const sqmBox = pack && pack.sqmPerBox ? formatNum(pack.sqmPerBox, 2) : `—`;
+          const priceCell = item.price56 !== null ? formatBRL(item.price56) : `Catálogo 2023`;
+          tHtml += `<tr>
+            <td><strong>${item.format}</strong></td>
+            <td>${item.code}</td>
+            <td>
+              <div style="font-weight:600;">${item.name}</div>
+              ${item.board ? `<div style="font-size:0.75rem; color:var(--on-surface-variant);">${item.board}</div>` : ``}
+            </td>
+            <td>${item.edge} (${pack ? pack.jointMm : 2} mm)</td>
+            <td>${item.finish}${item.relief ? ` + Relevo` : ``}</td>
+            <td>${item.usage}</td>
+            <td style="text-align:right;">${sqmBox}</td>
+            <td class="td-num">${priceCell}</td>
+            <td>
+              <div style="display:flex; gap:0.35rem;">
+                <button type="button" class="btn-secondary btn-sm" onclick="selectProduct('${item.code}', true)">Ver</button>
+                <button type="button" class="btn-primary btn-sm" onclick="addToBudget('${item.code}')">+</button>
+              </div>
+            </td>
+          </tr>`;
+        });
+        tableBody.innerHTML = tHtml;
+      }
+    }
+
+    // --- Visual Inspector & Pagination Simulator ---
+    function renderInspector() {
+      const item = getProductByCode(appState.selectedCode);
+      const pack = PACKING_SPECS[item.format] || {};
+
+      const elEyebrow = document.getElementById('insp-brand-eyebrow');
+      const elTitle = document.getElementById('insp-title');
+      const elPrice = document.getElementById('insp-price');
+      const elPriceNote = document.getElementById('insp-price-note');
+      const elChips = document.getElementById('insp-chips');
+      const elSpecs = document.getElementById('insp-specs');
+      const elUsageDesc = document.getElementById('insp-usage-desc');
+
+      if (elEyebrow) elEyebrow.textContent = `${item.brand} · Código ${item.code}`;
+      if (elTitle) elTitle.textContent = item.name;
+      if (elPrice) {
+        if (item.price56 !== null) {
+          elPrice.innerHTML = `${formatBRL(item.price56)} <span class="unit">/ m²</span>`;
+          elPrice.classList.remove('unpriced');
+        } else {
+          elPrice.textContent = `Sob consulta`;
+          elPrice.classList.add('unpriced');
+        }
+      }
+      if (elPriceNote) {
+        elPriceNote.textContent = item.price56 !== null
+          ? `Preço 56 · Tabela Engenharia Maio/2026 (PE/BA)`
+          : `Item presente no Catálogo 2023 (sem preço na tabela PE/BA)`;
+      }
+
+      if (elChips) {
+        elChips.innerHTML = `
+          <span class="chip">${item.format} cm</span>
+          <span class="chip">${item.edge === `RT` ? `Retificado` : `Bold`} · Junta ${pack.jointMm || 2} mm</span>
+          <span class="chip neutral">${item.finish}</span>
+          ${item.relief ? `<span class="chip accent">Relevo (REL)</span>` : ``}
+          ${item.sa ? `<span class="chip neutral">Sentido (SA)</span>` : ``}
+          ${item.board ? `<span class="chip positive">${item.board}</span>` : ``}
+        `;
+      }
+
+      if (elSpecs) {
+        elSpecs.innerHTML = `
+          <div class="spec-item"><dt>Variação e faces</dt><dd>V${item.variation} · ${item.faces} ${item.faces > 1 ? `faces HD` : `face`}</dd></div>
+          <div class="spec-item"><dt>Local de uso</dt><dd>${item.usage}</dd></div>
+          <div class="spec-item"><dt>Cobertura por caixa</dt><dd>${pack.sqmPerBox ? `${formatNum(pack.sqmPerBox, 2)} m² (${pack.pcsPerBox} pçs)` : `Confirmar fábrica`}</dd></div>
+          <div class="spec-item"><dt>Peso e espessura</dt><dd>${pack.weightKg ? `${formatNum(pack.weightKg, 2)} kg/cx · ${formatNum(pack.thicknessMm, 1)} mm` : `Linha ${item.format}`}</dd></div>
+        `;
+      }
+
+      if (elUsageDesc) {
+        const usageText = USAGE_INFO[item.usage] || USAGE_INFO['LC'];
+        elUsageDesc.innerHTML = `<strong>Aplicação recomendada:</strong> ${usageText}`;
+      }
+
+      renderInspectorLayout();
+      updateInspectorCalc();
+    }
+
+    function renderInspectorLayout() {
+      const item = getProductByCode(appState.selectedCode);
+      const pack = PACKING_SPECS[item.format] || { jointMm: 2 };
+      const layoutSel = document.getElementById('sim-layout');
+      const groutSel = document.getElementById('sim-grout');
+      const stage = document.getElementById('sim-stage');
+      const container = document.getElementById('sim-svg-container');
+      const noteEl = document.getElementById('sim-layout-note');
+
+      if (!layoutSel || !groutSel || !stage || !container) return;
+
+      appState.simLayout = layoutSel.value;
+      appState.simGrout = groutSel.value;
+
+      const groutMap = {
+        platinum: `var(--grout-platinum)`,
+        white: `var(--grout-white)`,
+        beige: `var(--grout-beige)`,
+        graphite: `var(--grout-graphite)`
+      };
+      stage.style.background = groutMap[appState.simGrout] || `var(--grout-platinum)`;
+
+      const gap = Math.max(2, pack.jointMm || 2);
+      const isPlank = item.ratio[0] < 0.7;
+      const cols = isPlank ? 4 : 3;
+      const rows = isPlank ? 3 : 3;
+      const baseH = isPlank ? 110 : 96;
+      const baseW = Math.round(baseH * (item.ratio[0] / item.ratio[1]));
+
+      const totalW = cols * baseW + (cols - 1) * gap + 60;
+      const totalH = rows * baseH + (rows - 1) * gap + 20;
+
+      let groupInner = ``;
+      let idx = 0;
+      for (let r = 0; r < rows; r++) {
+        let rowOffset = 0;
+        if (appState.simLayout === `amarra25`) {
+          rowOffset = (r % 2 === 1) ? Math.round(baseW * 0.25) : 0;
+        }
+        for (let c = 0; c < cols; c++) {
+          const x = 20 + c * (baseW + gap) + rowOffset;
+          const y = 10 + r * (baseH + gap);
+          const faceIdx = idx % Math.max(1, item.faces);
+          const tileSvg = buildTileSvg(item, baseW, baseH, faceIdx);
+          if (appState.simLayout === `espinha` && isPlank) {
+            const rot = (r + c) % 2 === 0 ? 0 : 90;
+            const cx = x + baseW / 2;
+            const cy = y + baseH / 2;
+            groupInner += `<g transform="translate(${x}, ${y}) rotate(${rot * 0.35}, ${baseW / 2}, ${baseH / 2})">${tileSvg}</g>`;
+          } else {
+            groupInner += `<g transform="translate(${x}, ${y})">${tileSvg}</g>`;
+          }
+          idx++;
+        }
+      }
+
+      const stageTransform = appState.simLayout === `diagonal` ? `rotate(-18 ${totalW / 2} ${totalH / 2}) scale(0.88)` : ``;
+
+      container.innerHTML = `<svg viewBox="0 0 ${totalW} ${totalH}" style="width:100%; max-height:270px; display:block;" aria-label="Simulação de paginação ${item.name}">
+        <g transform="${stageTransform}">${groupInner}</g>
+      </svg>`;
+
+      if (noteEl) {
+        if (appState.simLayout === `espinha` && item.format !== `20x60`) {
+          noteEl.innerHTML = `<strong>Dica do Catálogo 2023:</strong> O padrão Espinha/Escama é específico das réguas <strong>20x60</strong> (Carson e Dayton). Para <strong>${item.format}</strong>, prefira Alinhado ou Desencontrado até 25% (1/4).`;
+        } else if (item.sa) {
+          noteEl.innerHTML = `<strong>Atenção (SA — Sentido de Assentamento):</strong> Esta peça possui direcionamento indicado no verso. Mantenha todas as setas no mesmo sentido, com junta mínima de <strong>${pack.jointMm || 2} mm</strong>.`;
+        } else {
+          noteEl.innerHTML = `<strong>Regra de paginação Idealle:</strong> Junta mínima recomendada de <strong>${pack.jointMm || 2} mm</strong> (${item.edge}). Em aplicação desencontrada, amarração máxima de <strong>25% (1/4)</strong> — nunca 50%.`;
+        }
+      }
+    }
+
+    function updateInspectorCalc() {
+      const item = getProductByCode(appState.selectedCode);
+      const pack = PACKING_SPECS[item.format];
+      const areaInput = document.getElementById('insp-area');
+      const wasteSel = document.getElementById('insp-waste');
+      const outEl = document.getElementById('insp-calc-results');
+      if (!areaInput || !wasteSel || !outEl) return;
+
+      const netArea = Math.max(0.5, Number(areaInput.value) || 0);
+      const wastePct = Number(wasteSel.value) || 10;
+      const grossArea = netArea * (1 + wastePct / 100);
+
+      let boxesText = `Sob consulta`;
+      let billedArea = grossArea;
+      let weightText = `—`;
+
+      if (pack && pack.sqmPerBox) {
+        const boxes = Math.ceil(grossArea / pack.sqmPerBox);
+        billedArea = boxes * pack.sqmPerBox;
+        boxesText = `${boxes} ${boxes === 1 ? `caixa` : `caixas`}`;
+        weightText = `${formatNum(boxes * pack.weightKg, 1)} kg`;
+      }
+
+      const costText = item.price56 !== null ? formatBRL(billedArea * item.price56) : `Sob consulta`;
+
+      outEl.innerHTML = `
+        <div><div class="calc-stat-label">Área com perda</div><div class="calc-stat-val">${formatNum(grossArea, 2)} m²</div></div>
+        <div><div class="calc-stat-label">Caixas fechadas</div><div class="calc-stat-val">${boxesText}</div></div>
+        <div><div class="calc-stat-label">Área total / peso</div><div class="calc-stat-val">${formatNum(billedArea, 2)} m² · ${weightText}</div></div>
+        <div><div class="calc-stat-label">Investimento (Preço 56)</div><div class="calc-stat-val" style="color:var(--primary);">${costText}</div></div>
+      `;
+    }
+
+    // --- Budget / Project List & Persistence ---
+    function computeBudgetRow(entry) {
+      const item = getProductByCode(entry.code);
+      const pack = PACKING_SPECS[item.format];
+      const grossArea = entry.area * (1 + entry.waste / 100);
+      let boxes = null;
+      let billedArea = grossArea;
+      let weight = 0;
+
+      if (pack && pack.sqmPerBox) {
+        boxes = Math.ceil(grossArea / pack.sqmPerBox);
+        billedArea = boxes * pack.sqmPerBox;
+        weight = boxes * pack.weightKg;
+      }
+
+      const totalCost = item.price56 !== null ? billedArea * item.price56 : 0;
+      return { item: item, boxes: boxes, billedArea: billedArea, weight: weight, totalCost: totalCost };
+    }
+
+    function renderBudget() {
+      const emptyEl = document.getElementById('budget-empty-state');
+      const listEl = document.getElementById('budget-list');
+      const elCount = document.getElementById('b-total-items');
+      const elArea = document.getElementById('b-total-area');
+      const elWeight = document.getElementById('b-total-weight');
+      const elCost = document.getElementById('b-total-cost');
+
+      if (!emptyEl || !listEl) return;
+
+      let sumArea = 0;
+      let sumWeight = 0;
+      let sumCost = 0;
+
+      if (appState.budgetItems.length === 0) {
+        emptyEl.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        listEl.innerHTML = ``;
+      } else {
+        emptyEl.classList.add('hidden');
+        listEl.classList.remove('hidden');
+
+        let html = ``;
+        appState.budgetItems.forEach(function(entry, idx) {
+          const calc = computeBudgetRow(entry);
+          sumArea += calc.billedArea;
+          sumWeight += calc.weight;
+          sumCost += calc.totalCost;
+
+          const boxInfo = calc.boxes !== null ? `${calc.boxes} cx (${formatNum(calc.billedArea, 2)} m²)` : `${formatNum(calc.billedArea, 2)} m²`;
+          const priceStr = calc.item.price56 !== null ? formatBRL(calc.totalCost) : `Sob consulta`;
+
+          html += `<div class="budget-item-row">
+            <div>
+              <div style="font-weight:600; color:var(--on-surface);">${calc.item.name} <span style="font-weight:400; color:var(--on-surface-variant);">(${calc.item.format} · Cód. ${calc.item.code})</span></div>
+              <div style="font-size:0.8125rem; color:var(--on-surface-variant);">${calc.item.price56 !== null ? `${formatBRL(calc.item.price56)}/m²` : `Sem preço na tabela 2026`} · ${boxInfo}</div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="b-area-${idx}">Área (m²)</label>
+              <input type="number" id="b-area-${idx}" class="field-input" min="1" step="0.5" value="${entry.area}" oninput="updateBudgetItem(${idx}, 'area', this.value)" style="min-height:38px;">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="b-waste-${idx}">Perda (%)</label>
+              <select id="b-waste-${idx}" class="field-select" onchange="updateBudgetItem(${idx}, 'waste', this.value)" style="min-height:38px;">
+                <option value="5" ${entry.waste === 5 ? `selected` : ``}>5%</option>
+                <option value="10" ${entry.waste === 10 ? `selected` : ``}>10%</option>
+                <option value="15" ${entry.waste === 15 ? `selected` : ``}>15%</option>
+              </select>
+            </div>
+            <div style="text-align:right; font-variant-numeric:tabular-nums;">
+              <div style="font-size:0.75rem; color:var(--on-surface-variant);">Subtotal</div>
+              <div style="font-weight:700; font-size:1rem; color:var(--on-surface);">${priceStr}</div>
+            </div>
+            <div>
+              <button type="button" class="btn-secondary btn-sm" onclick="removeBudgetItem(${idx})">Remover</button>
+            </div>
+          </div>`;
+        });
+        listEl.innerHTML = html;
+      }
+
+      if (elCount) elCount.textContent = String(appState.budgetItems.length);
+      if (elArea) elArea.textContent = `${formatNum(sumArea, 2)} m²`;
+      if (elWeight) elWeight.textContent = `${formatNum(sumWeight, 0)} kg`;
+      if (elCost) elCost.textContent = formatBRL(sumCost);
+    }
+
+    function renderPackingTable() {
+      const tbody = document.getElementById('packing-table-body');
+      if (!tbody) return;
+      const order = [`20x60`, `32x57`, `38x75`, `45x45`, `57x57`, `62x62`, `36x73`, `37x74`, `61x61`, `74x74`, `75x75`];
+      let html = ``;
+      order.forEach(function(fmt) {
+        const p = PACKING_SPECS[fmt];
+        if (!p) return;
+        html += `<tr>
+          <td><strong>${fmt}</strong></td>
+          <td>${p.edge === `RT` ? `Retificado` : `Bold`}</td>
+          <td>${p.jointMm} mm</td>
+          <td style="text-align:right;">${formatNum(p.sqmPerBox, 2)}</td>
+          <td style="text-align:right;">${p.pcsPerBox}</td>
+          <td style="text-align:right;">${formatNum(p.thicknessMm, 1)} mm</td>
+          <td style="text-align:right;">${formatNum(p.weightKg, 2)} kg</td>
+          <td style="text-align:right;">${p.boxesPerPallet}</td>
+          <td style="text-align:right;">${formatNum(p.sqmPerPallet, 2)} m²</td>
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    // --- State Persistence (notebookAppApi) ---
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            selectedCode: appState.selectedCode,
+            viewMode: appState.viewMode,
+            filters: appState.filters,
+            simLayout: appState.simLayout,
+            simGrout: appState.simGrout,
+            budgetItems: appState.budgetItems
+          });
+        } catch (e) {
+          // Ignore persistence errors silently when running standalone
+        }
+      }
+    }
+
+    function syncControlsFromState() {
+      const s = document.getElementById('filter-search');
+      const f = document.getElementById('filter-format');
+      const fin = document.getElementById('filter-finish');
+      const src = document.getElementById('filter-source');
+      const srt = document.getElementById('filter-sort');
+      const lay = document.getElementById('sim-layout');
+      const grt = document.getElementById('sim-grout');
+
+      if (s) s.value = appState.filters.search || ``;
+      if (f) f.value = appState.filters.format || `all`;
+      if (fin) fin.value = appState.filters.finish || `all`;
+      if (src) src.value = appState.filters.source || `priced`;
+      if (srt) srt.value = appState.filters.sort || `format-desc`;
+      if (lay) lay.value = appState.simLayout || `alinhado`;
+      if (grt) grt.value = appState.simGrout || `platinum`;
+
+      const btnGrid = document.getElementById('view-btn-grid');
+      const btnTable = document.getElementById('view-btn-table');
+      if (btnGrid && btnTable) {
+        btnGrid.classList.toggle('active', appState.viewMode === `grid`);
+        btnTable.classList.toggle('active', appState.viewMode === `table`);
+      }
+    }
+
+    // --- Hoisted Event Handlers ---
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function applyFilters() {
+      const s = document.getElementById('filter-search');
+      const f = document.getElementById('filter-format');
+      const fin = document.getElementById('filter-finish');
+      const src = document.getElementById('filter-source');
+      const srt = document.getElementById('filter-sort');
+
+      appState.filters.search = s ? s.value : ``;
+      appState.filters.format = f ? f.value : `all`;
+      appState.filters.finish = fin ? fin.value : `all`;
+      appState.filters.source = src ? src.value : `priced`;
+      appState.filters.sort = srt ? srt.value : `format-desc`;
+
+      renderOverview();
+      renderCatalog();
+      persistState();
+    }
+
+    function resetFilters() {
+      appState.filters = {
+        search: ``,
+        format: `all`,
+        finish: `all`,
+        source: `all`,
+        sort: `format-desc`
+      };
+      syncControlsFromState();
+      renderOverview();
+      renderCatalog();
+      persistState();
+    }
+
+    function filterByFormatChart(formatKey) {
+      appState.filters.format = appState.filters.format === formatKey ? `all` : formatKey;
+      appState.filters.source = `priced`;
+      syncControlsFromState();
+      renderOverview();
+      renderCatalog();
+      persistState();
+      scrollToSection(`catalogo-section`);
+    }
+
+    function quickFilterLine(keyword) {
+      appState.filters.search = keyword;
+      appState.filters.format = `all`;
+      appState.filters.finish = `all`;
+      appState.filters.source = `all`;
+      syncControlsFromState();
+      renderOverview();
+      renderCatalog();
+      persistState();
+      scrollToSection(`catalogo-section`);
+    }
+
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+      syncControlsFromState();
+      renderCatalog();
+      persistState();
+    }
+
+    function selectProduct(code, shouldScroll) {
+      appState.selectedCode = code;
+      const item = getProductByCode(code);
+      if (item.format === `20x60`) {
+        appState.simLayout = `espinha`;
+      } else if (appState.simLayout === `espinha`) {
+        appState.simLayout = `alinhado`;
+      }
+      syncControlsFromState();
+      renderCatalog();
+      renderInspector();
+      persistState();
+      if (shouldScroll) {
+        scrollToSection(`inspetor-section`);
+      }
+    }
+
+    function addToBudget(code, customArea, customWaste) {
+      const areaVal = customArea ? Number(customArea) : 20;
+      const wasteVal = customWaste ? Number(customWaste) : 10;
+      const existing = appState.budgetItems.find(function(b) { return b.code === code; });
+      if (existing) {
+        existing.area = Number((existing.area + areaVal).toFixed(2));
+      } else {
+        appState.budgetItems.push({ code: code, area: areaVal, waste: wasteVal });
+      }
+      renderBudget();
+      persistState();
+      const item = getProductByCode(code);
+      const fb = document.getElementById('budget-feedback');
+      if (fb) fb.textContent = `${item.name} (${item.format}) adicionado ao orçamento.`;
+    }
+
+    function addInspectedToBudget() {
+      const areaEl = document.getElementById('insp-area');
+      const wasteEl = document.getElementById('insp-waste');
+      const area = areaEl ? Number(areaEl.value) || 20 : 20;
+      const waste = wasteEl ? Number(wasteEl.value) || 10 : 10;
+      addToBudget(appState.selectedCode, area, waste);
+      const fb = document.getElementById('insp-feedback');
+      if (fb) fb.textContent = `Peça adicionada à lista de orçamento abaixo.`;
+    }
+
+    function updateBudgetItem(idx, field, val) {
+      if (!appState.budgetItems[idx]) return;
+      if (field === `area`) {
+        appState.budgetItems[idx].area = Math.max(0.5, Number(val) || 1);
+      } else if (field === `waste`) {
+        appState.budgetItems[idx].waste = Number(val) || 10;
+      }
+      renderBudget();
+      persistState();
+    }
+
+    function removeBudgetItem(idx) {
+      appState.budgetItems.splice(idx, 1);
+      renderBudget();
+      persistState();
+    }
+
+    function clearBudget(btn) {
+      if (appState.budgetItems.length === 0) return;
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar limpeza`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Limpar lista`;
+      }
+      appState.budgetItems = [];
+      renderBudget();
+      persistState();
+      const fb = document.getElementById('budget-feedback');
+      if (fb) fb.textContent = `Lista de orçamento limpa.`;
+    }
+
+    function loadSampleBudget() {
+      appState.budgetItems = [
+        { code: `28818`, area: 38, waste: 10 },
+        { code: `21807`, area: 18, waste: 10 },
+        { code: `29306`, area: 9, waste: 15 }
+      ];
+      renderBudget();
+      persistState();
+      const fb = document.getElementById('budget-feedback');
+      if (fb) fb.textContent = `Exemplo Apartamento 65 m² carregado (Camerotta 61x61 RT + Parede 37x74 RT + Carson Timberland 20x60).`;
+    }
+
+    function exportBudgetCsv() {
+      const fb = document.getElementById('budget-feedback');
+      if (appState.budgetItems.length === 0) {
+        if (fb) fb.textContent = `Adicione pelo menos um item antes de exportar o CSV.`;
+        return;
+      }
+      const lines = [`Codigo;Descricao;Formato;Borda;Area_Liquida_m2;Perda_Pct;Area_Comprada_m2;Caixas;Preco_56_m2;Subtotal_BRL`];
+      appState.budgetItems.forEach(function(entry) {
+        const c = computeBudgetRow(entry);
+        const priceVal = c.item.price56 !== null ? c.item.price56.toFixed(2).replace(`.`, `,`) : `Sob consulta`;
+        const subVal = c.item.price56 !== null ? c.totalCost.toFixed(2).replace(`.`, `,`) : `Sob consulta`;
+        lines.push([
+          c.item.code,
+          c.item.name,
+          c.item.format,
+          c.item.edge,
+          entry.area.toFixed(2).replace(`.`, `,`),
+          entry.waste,
+          c.billedArea.toFixed(2).replace(`.`, `,`),
+          c.boxes !== null ? c.boxes : `Confirmar`,
+          priceVal,
+          subVal
+        ].join(`;`));
+      });
+      const csvContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `orcamento_idealle_2026.csv`
+        });
+      }
+      if (fb) fb.textContent = `Exportação orcamento_idealle_2026.csv gerada com ${appState.budgetItems.length} itens.`;
+    }
+
+    // --- Initialization ---
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.selectedCode) appState.selectedCode = saved.selectedCode;
+            if (saved.viewMode) appState.viewMode = saved.viewMode;
+            if (saved.filters) appState.filters = Object.assign({}, appState.filters, saved.filters);
+            if (saved.simLayout) appState.simLayout = saved.simLayout;
+            if (saved.simGrout) appState.simGrout = saved.simGrout;
+            if (Array.isArray(saved.budgetItems)) appState.budgetItems = saved.budgetItems;
+          }
+        } catch (e) {
+          // Proceed with default state
+        }
+      }
+
+      syncControlsFromState();
+      renderOverview();
+      renderCatalog();
+      renderInspector();
+      renderBudget();
+      renderPackingTable();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
